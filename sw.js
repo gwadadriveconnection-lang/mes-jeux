@@ -1,6 +1,6 @@
 // Garde les jeux en mémoire sur le téléphone pour qu'ils marchent sans Internet.
 // Après chaque mise à jour de index.html, change le numéro ci-dessous (v1 -> v2...).
-const CACHE = 'jeux-krisleyna-v4';
+const CACHE = 'jeux-krisleyna-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
