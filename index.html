@@ -337,13 +337,17 @@ function makeRound(g,r){
   const L=g.t,st=STROKES[L],pl=q=>q.map(p=>p.join(',')).join(' ');
   return{mode:'custom',ask:`Trace la lettre ${tgt(L)}`,say:r===0?`Avec ton doigt, repasse sur la lettre ${lname(L)}. Commence au point vert.`:`Encore une fois ! Trace le ${lname(L)}.`,
    body:`<div class="tracebox"><svg id="tr" viewBox="0 0 100 100">${st.map(q=>`<polyline points="${pl(q)}" class="guide"/>`).join('')}${st.map(q=>`<polyline points="${pl(q)}" class="dash"/>`).join('')}${L==='Ÿ'?'<circle cx="38" cy="10" r="4" class="dot2"/><circle cx="62" cy="10" r="4" class="dot2"/>':''}${st.map((q,i)=>`<circle cx="${q[0][0]}" cy="${q[0][1]}" r="5" class="start"/><text x="${q[0][0]}" y="${q[0][1]+2.2}" class="num">${i+1}</text>`).join('')}<path id="ink" d=""/></svg></div><div style="text-align:center"><button class="pill go2" type="button" id="clr">Effacer</button></div>`,
-   mount(z,done){const sv=z.querySelector('#tr'),ink=z.querySelector('#ink'),pts=st.flatMap(samp);let cov=new Set(),d='',draw=false,over=false;
+   mount(z,done){const sv=z.querySelector('#tr'),ink=z.querySelector('#ink'),guides=[...sv.querySelectorAll('.guide')],S=st.map(samp);let cov=S.map(()=>new Set()),d='',draw=false,over=false;
     const at=e=>{const b=sv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100]};
-    const mark=([x,y])=>{pts.forEach((p,i)=>{if(Math.hypot(p[0]-x,p[1]-y)<10)cov.add(i)});if(!over&&cov.size/pts.length>=.85){over=true;draw=false;sv.querySelectorAll('.guide').forEach(e=>e.classList.add('ok'));done(`Bravo ! Tu as tracé le ${lname(L)} !`)}};
+    const mark=([x,y])=>{S.forEach((pts,k)=>pts.forEach((p,i)=>{if(Math.hypot(p[0]-x,p[1]-y)<7)cov[k].add(i)}))};
+    const okStroke=k=>{const n=S[k].length;return cov[k].size/n>=.95&&cov[k].has(0)&&cov[k].has(n-1)};
+    const check=()=>{let all=true;S.forEach((_,k)=>{const ok=okStroke(k);guides[k].classList.toggle('ok',ok);if(!ok)all=false});
+     if(all&&!over){over=true;done(`Bravo ! Tu as tracé le ${lname(L)} !`)}
+     else if(S.some((q,k)=>!okStroke(k)&&cov[k].size/q.length>.25))say('Continue jusqu\'au bout du trait !');else if(guides.some(g=>g.classList.contains('ok')))say('Bien ! Maintenant le trait suivant.')};
     sv.addEventListener('pointerdown',e=>{if(over)return;draw=true;try{sv.setPointerCapture(e.pointerId)}catch(x){}const p=at(e);d+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;ink.setAttribute('d',d);mark(p)});
     sv.addEventListener('pointermove',e=>{if(!draw)return;const p=at(e);d+=`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`;ink.setAttribute('d',d);mark(p)});
-    const up=()=>{draw=false};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
-    z.querySelector('#clr').onclick=()=>{if(over)return;d='';cov=new Set();ink.setAttribute('d','')}}}}
+    const up=()=>{if(!draw)return;draw=false;check()};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+    z.querySelector('#clr').onclick=()=>{if(over)return;d='';cov=S.map(()=>new Set());ink.setAttribute('d','');guides.forEach(g=>g.classList.remove('ok'))}}}}
  case 'puz':{
   const n=g.lvl,a=r===0?g.t:rnd(ANI_LIST.filter(x=>x!==g.t)),order=shuffle([...Array(n*n).keys()]);
   return{mode:'custom',ask:'Fais le puzzle',say:r===0?'Fais glisser chaque morceau avec ton doigt, et pose-le à sa place sur le dessin !':'Un autre puzzle ! Fais glisser les morceaux.',
