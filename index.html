@@ -108,6 +108,19 @@ h1 span{color:var(--k)}
 .palette{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
 .pal{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 0 var(--soft)}.pal.on{outline:4px solid var(--ink);outline-offset:2px}
 .colobox{background:#fff;border-radius:28px;padding:12px;max-width:440px;margin:0 auto 16px}.colo{width:100%;display:block}.z{cursor:pointer}
+.grp{display:flex;gap:6px;padding:6px 8px;border-radius:16px;background:light-dark(#FFF3C4,#3B4285)}
+.seq .grp>*{width:clamp(34px,10vw,58px);height:clamp(34px,10vw,58px);transition:transform .2s}
+.seq .hl{transform:scale(1.35)}
+.board{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:330px;margin:0 auto 16px;background:var(--card);border-radius:20px;padding:8px}
+.ghost{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);opacity:.22;filter:grayscale(1)}
+.slot2{position:relative;aspect-ratio:1;border:2px dashed light-dark(#B9C0D4,#5A62A8)}
+.slot2 .pc2{width:100%;height:100%;border-radius:0;box-shadow:none}
+.board.done .slot2{border-color:transparent}
+.tray{display:grid;grid-template-columns:repeat(var(--tc),minmax(0,1fr));gap:10px;max-width:420px;margin:0 auto}
+.pc2{aspect-ratio:1;background:light-dark(#FFF3C4,#3B4285);border-radius:10px;overflow:hidden;touch-action:none;box-shadow:0 4px 0 var(--soft);cursor:grab;position:relative;user-select:none;-webkit-user-select:none}
+.pc2 svg{width:100%;height:100%;display:block;pointer-events:none}
+.pc2.drag{z-index:20;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.pc2.sel{outline:4px solid var(--k);outline-offset:-4px}
 #win{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:20px;background:var(--bg);text-align:center;padding:24px;z-index:5}
 #win h2{margin:0;font-size:46px;line-height:1.05}
 .big{font-size:min(40vw,170px);line-height:1;font-weight:700;color:var(--k)}
@@ -332,24 +345,40 @@ function makeRound(g,r){
     const up=()=>{draw=false};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
     z.querySelector('#clr').onclick=()=>{if(over)return;d='';cov=new Set();ink.setAttribute('d','')}}}}
  case 'puz':{
-  const n=g.lvl,a=r===0?g.t:rnd(ANI_LIST.filter(x=>x!==g.t));let order=shuffle([...Array(n*n).keys()]);while(order.every((v,i)=>v===i))order=shuffle(order);
-  return{mode:'custom',ask:'Reconstruis le puzzle',say:r===0?'Touche deux morceaux pour les échanger, et reconstruis l\'animal !':'Un autre puzzle !',
-   body:`<div class="puz" style="--n:${n}">${order.map(v=>`<button class="pc" type="button" data-v="${v}">${pieceSvg(a,v,n)}</button>`).join('')}</div><div class="model">${ani(a,64)}<span>Le modèle</span></div>`,
-   mount(z,done){let sel=null;const box=z.querySelector('.puz');box.onclick=e=>{const b=e.target.closest('.pc');if(!b||box.classList.contains('done'))return;if(!sel){sel=b;b.classList.add('sel');return}
-    if(sel===b){b.classList.remove('sel');sel=null;return}
-    const h=sel.innerHTML,v=sel.dataset.v;sel.innerHTML=b.innerHTML;sel.dataset.v=b.dataset.v;b.innerHTML=h;b.dataset.v=v;sel.classList.remove('sel');sel=null;beep(true);
-    if([...box.children].every((c,i)=>+c.dataset.v===i)){box.classList.add('done');done('Bravo ! Le puzzle est fini !')}}}}}
+  const n=g.lvl,a=r===0?g.t:rnd(ANI_LIST.filter(x=>x!==g.t)),order=shuffle([...Array(n*n).keys()]);
+  return{mode:'custom',ask:'Fais le puzzle',say:r===0?'Fais glisser chaque morceau avec ton doigt, et pose-le à sa place sur le dessin !':'Un autre puzzle ! Fais glisser les morceaux.',
+   body:`<div class="board" style="--n:${n}"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true">${ANIMALS[a]}</svg>${[...Array(n*n).keys()].map(i=>`<div class="slot2" data-s="${i}"></div>`).join('')}</div><div class="tray" style="--tc:${n===2?4:5}">${order.map(v=>`<div class="pc2" data-v="${v}">${pieceSvg(a,v,n)}</div>`).join('')}</div>`,
+   mount(z,done){const board=z.querySelector('.board');let left=n*n,sel=null;
+    const place=(pc,slot)=>{slot.appendChild(pc);pc.style.transform='';pc.classList.add('placed');pc.classList.remove('sel','drag');beep(true);react('hop');left--;if(left===0){board.classList.add('done');done('Bravo ! Le puzzle est fini !')}};
+    const slotAt=(x,y)=>[...z.querySelectorAll('.slot2')].find(q=>{const b=q.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom});
+    const miss=pc=>{pc.style.transition='transform .25s';pc.style.transform='';setTimeout(()=>pc.style.transition='',260);beep(false);react('tilt');say('Pas ici. Essaie un autre endroit !')};
+    z.querySelectorAll('.pc2').forEach(pc=>{let sx=0,sy=0,moved=false,id=null;
+     pc.addEventListener('pointerdown',e=>{if(pc.classList.contains('placed'))return;id=e.pointerId;try{pc.setPointerCapture(id)}catch(x){}sx=e.clientX;sy=e.clientY;moved=false;pc.classList.add('drag')});
+     pc.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>8)moved=true;if(moved)pc.style.transform=`translate(${dx}px,${dy}px) scale(1.1)`});
+     pc.addEventListener('pointerup',e=>{if(id!==e.pointerId)return;id=null;pc.classList.remove('drag');
+      if(!moved){z.querySelectorAll('.pc2.sel').forEach(x=>x.classList.remove('sel'));pc.style.transform='';sel=pc;pc.classList.add('sel');return}
+      const q=slotAt(e.clientX,e.clientY);if(q&&!q.firstChild&&+q.dataset.s===+pc.dataset.v)place(pc,q);else if(q)miss(pc);else pc.style.transform=''});
+     pc.addEventListener('pointercancel',()=>{id=null;pc.classList.remove('drag');pc.style.transform=''})});
+    board.addEventListener('click',e=>{const q=e.target.closest('.slot2');if(!q||!sel||q.firstChild)return;if(+q.dataset.s===+sel.dataset.v){place(sel,q);sel=null}else miss(sel)})}}}
  case 'suite':{
   const T=['ABABAB','AABAAB','ABCABC','ABBABB','AABBAABB'][g.lvl<5?g.lvl:Math.floor(Math.random()*5)];
+  const P={ABABAB:2,AABAAB:3,ABCABC:3,ABBABB:3,AABBAABB:4}[T];
   const kind=['c','s','a'][r%3];
   const pool=kind==='c'?COLORS.slice(0,7).map(c=>c[1]):kind==='s'?SHAPES.map(x=>x[0]):ANI_LIST;
   const [A,B,C,D]=pick(pool,4),map={A,B,C};
   const ans=map[T[T.length-1]],shown=[...T.slice(0,-1)].map(ch=>map[ch]);
-  const opts=shuffle([...new Set([ans,A,B,C||D])].slice(0,3).concat(D).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3));
-  if(!opts.includes(ans))opts[0]=ans;
-  return{mode:'single',ask:'Qu\'est-ce qui vient après ?',say:r===0?'Regarde bien la suite. Qu\'est-ce qui vient à la place du point d\'interrogation ?':'Qu\'est-ce qui vient après ?',
-   body:`<div class="seq">${shown.map(v=>tok(kind,v)).join('')}<span class="q">?</span></div><div class="nums">${shuffle(opts).map(v=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${v===ans?1:0}" data-name="">${tok(kind,v)}</button>`).join('')}</div>`,
-   right:'Bravo ! C\'est la bonne suite !',wrong:()=>'Non, regarde bien comment ça se répète.'}}
+  let opts=[...new Set([ans,A,B,C,D].filter(Boolean))].filter(v=>v!==ans);
+  opts=shuffle([ans,...shuffle(opts).slice(0,r<2?1:2)]);
+  const nm=v=>kind==='c'?(COLORS.find(c=>c[1]===v)||['?'])[0]:kind==='s'?v:ANAME[v].replace(/^(le |la |l')/,'');
+  const groups=[];for(let i=0;i<T.length;i+=P)groups.push([...Array(Math.min(P,T.length-i)).keys()].map(k=>i+k));
+  const cell=i=>i<shown.length?`<span class="tk" data-i="${i}">${tok(kind,shown[i]).replace(/^<span class="tk">|<\/span>$/g,'')}</span>`:`<span class="q">?</span>`;
+  const song=groups.map(gr=>gr.map(i=>i<shown.length?nm(shown[i]):'et après ?').join(', ')).join('. ');
+  const intro=r===0&&g.lvl===0?'Les couleurs se répètent, comme une chanson. Écoute : ':'Écoute : ';
+  return{mode:'single',ask:'Qu\'est-ce qui vient après ?',say:'',
+   body:`<div class="seq">${groups.map(gr=>`<span class="grp">${gr.map(cell).join('')}</span>`).join('')}</div><div style="text-align:center;margin:-6px 0 14px"><button class="pill go2" type="button" id="rep">Réécouter</button></div><div class="nums" style="grid-template-columns:repeat(${opts.length},1fr)">${opts.map(v=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${v===ans?1:0}" data-name="${nm(v)}">${tok(kind,v)}</button>`).join('')}</div>`,
+   mount(z){const play=(pre)=>{say(pre+song);const tks=[...z.querySelectorAll('.seq [data-i]'),z.querySelector('.seq .q')];tks.forEach((t,k)=>setTimeout(()=>{t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),550)},(pre.length>12?2600:900)+k*700))};
+    z.querySelector('#rep').onclick=()=>play('');window.__rep=()=>play('');play(intro)},
+   right:`Bravo ! Après, c'est ${nm(ans)} !`,wrong:el=>{setTimeout(()=>window.__rep&&window.__rep(),2200);return`Non, ce n'est pas ${el.dataset.name}. Écoute encore la chanson.`}}}
  case 'ombre':{
   const n=g.lvl<2?3:4,flip=g.lvl>=3,a=rnd(ANI_LIST),opts=shuffle([a,...pick(ANI_LIST.filter(x=>x!==a),n-1)]);
   return{mode:'single',ask:'Trouve son ombre',say:`Voici ${ANAME[a]}. Trouve son ombre !`,
