@@ -132,6 +132,7 @@ h1 span{color:var(--k)}
 .bin .in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.bin .in .dg{width:34px!important;aspect-ratio:1;box-shadow:none;padding:0;border-radius:8px}.bin .in .dg svg{width:100%;height:100%}
 .big1{min-height:200px;max-width:420px;margin:0 auto 16px}.bignum{font:700 64px/1 Fredoka,sans-serif;color:var(--k)}
 .cz svg{width:80%;height:80%}
+.gm.rest{opacity:.45;filter:grayscale(.7)}.gm .zz{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}.gm.rest .l{visibility:hidden}
 #win{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:20px;background:var(--bg);text-align:center;padding:24px;z-index:5}
 #win h2{margin:0;font-size:46px;line-height:1.05}
 .big{font-size:min(40vw,170px);line-height:1;font-weight:700;color:var(--k)}
@@ -317,8 +318,10 @@ function makeRound(g,r){
   const n=[3,4,6,6,9][r],ks=r<2?1:2,me=COLORS.find(c=>c[0]===t);
   const others=COLORS.filter(c=>c[0]!==t);
   const sh=r>=3;
+  const pl=c=>['orange','marron'].includes(c)?c:c+'s';
   const cells=shuffle([...Array(ks).fill(me),...Array.from({length:n-ks},()=>rnd(others))]);
-  return{mode:'multi',need:ks,ask:`Trouve ${ks>1?'les ronds':'le rond'} ${t}${ks>1?'s':''}`.replace('blancs','blancs').replace('marrons','marron').replace('oranges','orange'),say:`Trouve la couleur ${t} !`,
+  const txt=sh?(ks>1?`Trouve les 2 objets ${pl(t)}`:`Trouve la couleur ${t}`):(ks>1?`Trouve les 2 ronds ${pl(t)}`:`Trouve le rond ${t}`);
+  return{mode:'multi',need:ks,ask:txt,say:txt+(sh?'. Attention, les formes changent !':' !'),
    body:`<div class="grid" style="--c:${n===4?2:3}">${cells.map(c=>tile(c[0],c[0]===t,svg(sh?rnd(SHAPES)[0]:'rond',c[1]),'',c[0])).join('')}</div>`,wrong:el=>`Ça, c'est ${el.dataset.name}. Cherche le ${t}.`}}
  case 'shape':{
   const n=[3,4,6,6,9][r],ks=r<2?1:2,others=SHAPES.map(s=>s[0]).filter(s=>s!==t);
@@ -499,11 +502,13 @@ function home(){
  <div class="worlds">${WORLDS.map(w=>{const n=G.filter(g=>g.w===w.id).length,d=doneIn(w.id);return`<button class="wd" type="button" data-nav="w:${w.id}" style="background:${w.color}"><span class="ic">${ani(w.ani,70)}<em>${w.icon}</em></span><span><b>${w.name}</b><span class="bar"><i style="width:${d/n*100}%"></i></span><small>${d} / ${n} jeux réussis</small></span></button>`}).join('')}</div>
  <div style="text-align:center;margin-top:28px"><button class="pill" type="button" data-act="reset" style="font-size:15px;opacity:.75">Remettre à zéro (parents)</button></div>`;
 }
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const resting=id=>prog[id]===today();
 function world(id){
  clearTimeout(timer);
  const w=WORLDS.find(x=>x.id===id),list=G.filter(g=>g.w===id),next=list.find(g=>!prog[g.id]);
  app.innerHTML=`${top('home')}<h1 style="color:${w.color};display:flex;align-items:center;gap:12px">${ani(w.ani,64)}${w.name}</h1><p class="sub">${doneIn(id)} / ${list.length} jeux réussis</p>
- <div class="games">${list.map((g,i)=>`<button class="gm ${prog[g.id]?'done':''} ${g===next?'next':''}" type="button" data-play="${g.id}" aria-label="Jeu ${i+1} : ${LBL[g.type]}"><span class="n">${i+1}</span><span class="s" style="color:${w.color}">${g.sym}</span><span class="l">${LBL[g.type]}</span></button>`).join('')}</div>`;
+ <div class="games">${list.map((g,i)=>`<button class="gm ${prog[g.id]?'done':''} ${resting(g.id)?'rest':''} ${g===next?'next':''}" type="button" data-play="${g.id}" aria-label="Jeu ${i+1} : ${LBL[g.type]}${resting(g.id)?', il se repose jusqu\'à demain':''}"><span class="n">${i+1}</span>${resting(g.id)?'<span class="zz">Demain</span>':''}<span class="s" style="color:${w.color}">${g.sym}</span><span class="l">${LBL[g.type]}</span></button>`).join('')}</div>`;
 }
 let resetAns=0;
 function resetPanel(step){
@@ -526,8 +531,8 @@ function gain(msg){busy=true;stars++;beep(true);say(msg);react('hop');
  const s=document.querySelectorAll('.stars span');if(s[stars-1])s[stars-1].className='on';
  setTimeout(()=>{round++;stars>=RN(cur)?finish():nextRound()},1700)}
 function finish(){
- prog[cur.id]=1;save();
- const list=G.filter(g=>g.w===cur.w),nx=list.find(g=>!prog[g.id]);
+ prog[cur.id]=today();save();
+ const list=G.filter(g=>g.w===cur.w),nx=list.find(g=>!prog[g.id])||list.find(g=>!resting(g.id));
  win.innerHTML=`<h2>Bravo&nbsp;!</h2><div class="winani">${ani(rnd(ANI_LIST),170)}</div><p class="sub" style="margin:0">Jeu réussi</p>${nx?`<button class="go" type="button" data-play="${nx.id}">Jeu suivant</button>`:''}<button class="pill go2" type="button" data-nav="w:${cur.w}">Tous les jeux</button>`;
  win.hidden=false;confetti();say(rnd(['Bravo Krisleÿna !','Super, tu as gagné !','Génial, tu es une championne !']));
 }
@@ -539,7 +544,7 @@ function shake(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('n
 document.addEventListener('click',e=>{
  const n=e.target.closest('[data-nav]');
  if(n){win.hidden=true;try{speechSynthesis.cancel()}catch(x){}const v=n.dataset.nav;v==='home'?home():world(v.slice(2));scrollTo(0,0);return}
- const p=e.target.closest('[data-play]');if(p){play(p.dataset.play);scrollTo(0,0);return}
+ const p=e.target.closest('[data-play]');if(p){if(resting(p.dataset.play)&&p.classList.contains('gm')){p.classList.remove('no');void p.offsetWidth;p.classList.add('no');beep(false);say(rnd(['Ce jeu fait dodo jusqu\'à demain. Choisis un autre jeu !','Tu as déjà gagné ce jeu aujourd\'hui. Essaie un nouveau jeu !']));return}play(p.dataset.play);scrollTo(0,0);return}
  if(e.target.closest('[data-act="reset"]')){resetPanel(1);return}
  const rq=e.target.closest('[data-reset-q]');if(rq){rq.dataset.resetQ==='1'?resetPanel(2):(win.hidden=true,home());return}
  const rw=e.target.closest('[data-reset-w]');if(rw){const w=rw.dataset.resetW;for(const g of G)if(w==='all'||g.w===w)delete prog[g.id];save();win.hidden=true;home();return}
