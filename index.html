@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les jeux de Krisleÿna</title>
-<meta name="claude:search" content="Application décorée d'animaux dessinés (lion, éléphant, grenouille, chat, panda, cochon) avec plus de 220 petits jeux éducatifs de maternelle répartis en cinq mondes : les lettres de son prénom, l'alphabet, les chiffres de 1 à 10, les couleurs et les formes, et des jeux d'éveil (tracé des lettres au doigt, mémoire, puzzles, suites logiques, ombres, coloriage). L'enfant touche de grandes cartes colorées, une voix la guide et la félicite, et elle gagne des étoiles. Style appli d'apprentissage pour enfant sur téléphone.">
+<meta name="claude:search" content="Application décorée d'animaux tropicaux dessinés (colibri, iguane, tortue, crabe, mangouste, perroquet), de fruits et de lieux tropicaux, avec plus de 220 petits jeux éducatifs de maternelle répartis en cinq mondes : les lettres de son prénom, l'alphabet, les chiffres de 1 à 10, les couleurs et les formes, et des jeux d'éveil (tracé des lettres au doigt, mémoire, puzzles, suites logiques, ombres, coloriage). L'enfant touche de grandes cartes colorées, une voix la guide et la félicite, et elle gagne des étoiles. Style appli d'apprentissage pour enfant sur téléphone.">
 <meta name="theme-color" content="#FFE680">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -133,6 +133,8 @@ h1 span{color:var(--k)}
 .big1{min-height:200px;max-width:420px;margin:0 auto 16px}.bignum{font:700 64px/1 Fredoka,sans-serif;color:var(--k)}
 .cz svg{width:80%;height:80%}
 .gm.rest{opacity:.45;filter:grayscale(.7)}.gm .zz{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}.gm.rest .l{visibility:hidden}
+.yn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:110px}.ynic{width:54px;height:54px}.ynl{font:700 44px/1 Fredoka,sans-serif}.ynl s{text-decoration-thickness:6px;text-decoration-color:#fff}
+.nope{background:#D62839!important}
 #win{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:20px;background:var(--bg);text-align:center;padding:24px;z-index:5}
 #win h2{margin:0;font-size:46px;line-height:1.05}
 .big{font-size:min(40vw,170px);line-height:1;font-weight:700;color:var(--k)}
@@ -171,29 +173,50 @@ const SHAPE_ART={rond:'le',carré:'le',triangle:'le',étoile:'l\'',cœur:'le',lo
 const svg=(s,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}" stroke="${c==='#FFFFFF'?'#8A8A8A':'none'}" stroke-width="3">${SHAPES.find(x=>x[0]===s)[1]}</g></svg>`;
 
 
-/* ---------- animaux ---------- */
-const eyes=(y=46,dx=12,r=5)=>`<circle cx="${50-dx}" cy="${y}" r="${r}" fill="#1B1B1B"/><circle cx="${50+dx}" cy="${y}" r="${r}" fill="#1B1B1B"/><circle cx="${50-dx+1.6}" cy="${y-1.8}" r="1.6" fill="#fff"/><circle cx="${50+dx+1.6}" cy="${y-1.8}" r="1.6" fill="#fff"/>`;
-const smile=(y=62,w=8)=>`<path d="M${50-w} ${y}Q50 ${y+8} ${50+w} ${y}" fill="none" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/>`;
-const cheeks=(y=58)=>`<circle cx="30" cy="${y}" r="5" fill="#FF8FA3" opacity=".7"/><circle cx="70" cy="${y}" r="5" fill="#FF8FA3" opacity=".7"/>`;
+/* ---------- animaux, fruits et lieux tropicaux ---------- */
+const E=(x,y,r=4.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1B1B1B"/><circle cx="${x+1.5}" cy="${y-1.6}" r="1.5" fill="#fff"/>`;
 const ANIMALS={
- lion:`<circle cx="50" cy="52" r="46" fill="#E0761F"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*Math.PI/6;return`<circle cx="${(50+40*Math.cos(a)).toFixed(1)}" cy="${(52+40*Math.sin(a)).toFixed(1)}" r="11" fill="#C9601A"/>`}).join('')}<circle cx="30" cy="27" r="8" fill="#FFD166"/><circle cx="70" cy="27" r="8" fill="#FFD166"/><circle cx="50" cy="54" r="31" fill="#FFD166"/>${eyes(48,11,4.5)}<path d="M44 58h12l-6 7z" fill="#7A3E12"/>${smile(66,7)}${cheeks(60)}`,
- elephant:`<circle cx="18" cy="48" r="20" fill="#8E9AAB"/><circle cx="82" cy="48" r="20" fill="#8E9AAB"/><circle cx="18" cy="48" r="12" fill="#F4B6C2"/><circle cx="82" cy="48" r="12" fill="#F4B6C2"/><circle cx="50" cy="48" r="30" fill="#A9B4C2"/><path d="M50 60C50 78 44 88 36 90" fill="none" stroke="#A9B4C2" stroke-width="13" stroke-linecap="round"/>${eyes(44,12,4.5)}${cheeks(56)}`,
- grenouille:`<circle cx="31" cy="30" r="15" fill="#3FB75A"/><circle cx="69" cy="30" r="15" fill="#3FB75A"/><ellipse cx="50" cy="60" rx="42" ry="30" fill="#3FB75A"/><circle cx="31" cy="30" r="10" fill="#fff"/><circle cx="69" cy="30" r="10" fill="#fff"/><circle cx="32" cy="31" r="5" fill="#1B1B1B"/><circle cx="70" cy="31" r="5" fill="#1B1B1B"/><path d="M30 64Q50 80 70 64" fill="none" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/>${cheeks(66)}`,
- chat:`<path d="M20 44L24 10L46 30Z" fill="#F4A261"/><path d="M80 44L76 10L54 30Z" fill="#F4A261"/><path d="M26 36L28 20L40 31Z" fill="#FFC8D2"/><path d="M74 36L72 20L60 31Z" fill="#FFC8D2"/><circle cx="50" cy="54" r="34" fill="#F4A261"/><path d="M50 22v14M42 24l4 12M58 24l-4 12" stroke="#D9803F" stroke-width="3" stroke-linecap="round"/>${eyes(50,13,5)}<path d="M46 60h8l-4 5z" fill="#E5677D"/><path d="M50 65q-5 6-10 2M50 65q5 6 10 2" fill="none" stroke="#1B1B1B" stroke-width="2.5" stroke-linecap="round"/><path d="M14 58h18M14 66l18-3M86 58H68M86 66l-18-3" stroke="#7A4A20" stroke-width="2" stroke-linecap="round"/>`,
- panda:`<circle cx="24" cy="24" r="13" fill="#1B1B1B"/><circle cx="76" cy="24" r="13" fill="#1B1B1B"/><circle cx="50" cy="54" r="38" fill="#fff" stroke="#DADADA" stroke-width="2"/><ellipse cx="36" cy="50" rx="10" ry="13" fill="#1B1B1B" transform="rotate(-25 36 50)"/><ellipse cx="64" cy="50" rx="10" ry="13" fill="#1B1B1B" transform="rotate(25 64 50)"/><circle cx="37" cy="49" r="4" fill="#fff"/><circle cx="63" cy="49" r="4" fill="#fff"/><ellipse cx="50" cy="64" rx="6" ry="4" fill="#1B1B1B"/>${smile(70,6)}${cheeks(66)}`,
- cochon:`<path d="M22 34L18 12L40 24Z" fill="#F28DA6"/><path d="M78 34L82 12L60 24Z" fill="#F28DA6"/><circle cx="50" cy="52" r="36" fill="#FFB3C6"/>${eyes(42,13,4.5)}<ellipse cx="50" cy="62" rx="15" ry="11" fill="#F28DA6"/><circle cx="45" cy="62" r="3" fill="#B3546E"/><circle cx="55" cy="62" r="3" fill="#B3546E"/>${smile(76,6)}`,
+ colibri:`<path d="M30 62 L8 80 L14 64 L4 60 Z" fill="#1F8A70"/><ellipse cx="44" cy="58" rx="24" ry="15" fill="#2DB84D" transform="rotate(-18 44 58)"/><path d="M40 50 C30 30 46 22 56 40 Z" fill="#1F8A70"/><circle cx="66" cy="42" r="13" fill="#2DB84D"/><path d="M58 52 C62 58 70 56 74 50 C70 54 62 54 58 52Z" fill="#E63946"/><path d="M77 40 L98 33 L78 45 Z" fill="#333"/>${E(69,39,3.5)}<path d="M42 70 L40 80 M50 69 L50 79" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>`,
+ iguane:`<path d="M20 62 C4 70 6 88 22 86 C14 84 12 74 26 70 Z" fill="#3E9E3E"/><ellipse cx="46" cy="62" rx="26" ry="13" fill="#4CBB4C"/><path d="M28 50 l4 -8 l4 8 l4 -9 l4 9 l4 -9 l4 9 l4 -8 l4 8 Z" fill="#2E7D32"/><ellipse cx="76" cy="54" rx="16" ry="11" fill="#4CBB4C"/><circle cx="72" cy="64" r="6" fill="#F4C430"/>${E(80,51,3.5)}<path d="M86 58 q4 1 6 -1" stroke="#1B1B1B" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M32 72 l-4 12 M42 74 l0 12 M56 73 l2 12 M64 70 l6 10" stroke="#3E9E3E" stroke-width="5" stroke-linecap="round"/>`,
+ tortue:`<ellipse cx="22" cy="66" rx="12" ry="6" fill="#7CC9A8" transform="rotate(30 22 66)"/><ellipse cx="74" cy="72" rx="12" ry="6" fill="#7CC9A8" transform="rotate(-30 74 72)"/><ellipse cx="26" cy="44" rx="12" ry="6" fill="#7CC9A8" transform="rotate(-30 26 44)"/><circle cx="80" cy="42" r="12" fill="#7CC9A8"/>${E(83,39,3.5)}<path d="M80 48 q4 2 7 -1" stroke="#1B1B1B" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="56" rx="28" ry="22" fill="#2E8B57"/><path d="M48 38 l10 8 -4 12 h-12 l-4 -12 Z M30 50 l8 -2 2 10 -8 6 Z M66 50 l-8 -2 -2 10 8 6 Z" fill="#7DBE5A"/>`,
+ crabe:`<path d="M14 40 C4 30 10 16 20 22 C16 28 22 32 26 30 Z" fill="#E4572E"/><path d="M86 40 C96 30 90 16 80 22 C84 28 78 32 74 30 Z" fill="#E4572E"/><path d="M22 34 L32 50 M78 34 L68 50" stroke="#E4572E" stroke-width="6" stroke-linecap="round"/><path d="M28 66 l-14 8 M30 72 l-12 12 M72 66 l14 8 M70 72 l12 12" stroke="#C0392B" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="62" rx="28" ry="18" fill="#E4572E"/><path d="M40 46 L38 32 M60 46 L62 32" stroke="#C0392B" stroke-width="4"/><circle cx="38" cy="30" r="7" fill="#fff"/><circle cx="62" cy="30" r="7" fill="#fff"/><circle cx="39" cy="31" r="3.5" fill="#1B1B1B"/><circle cx="63" cy="31" r="3.5" fill="#1B1B1B"/><path d="M42 66 q8 7 16 0" stroke="#1B1B1B" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ mangouste:`<path d="M18 66 C2 60 2 82 14 84 C8 78 14 72 24 72 Z" fill="#8B6B4A"/><ellipse cx="44" cy="66" rx="26" ry="13" fill="#A47C55"/><ellipse cx="72" cy="52" rx="16" ry="12" fill="#A47C55" transform="rotate(-15 72 52)"/><circle cx="66" cy="40" r="5" fill="#8B6B4A"/><path d="M84 48 L94 52 L84 56 Z" fill="#A47C55"/><circle cx="94" cy="52" r="2.5" fill="#3B2A1A"/>${E(76,48,3.5)}<path d="M30 76 l-2 10 M40 78 v10 M52 78 v10 M60 76 l2 10" stroke="#8B6B4A" stroke-width="5" stroke-linecap="round"/>`,
+ perroquet:`<path d="M44 74 L36 98 L50 80 L56 98 L54 74 Z" fill="#1E6FD9"/><ellipse cx="50" cy="60" rx="20" ry="24" fill="#E63946"/><path d="M34 56 C26 74 38 86 46 78 C40 72 40 62 34 56Z" fill="#2DB84D"/><path d="M66 56 C74 74 62 86 54 78 C60 72 60 62 66 56Z" fill="#2DB84D"/><circle cx="50" cy="34" r="18" fill="#E63946"/><circle cx="56" cy="32" r="8" fill="#fff"/>${E(57,32,3.5)}<path d="M64 38 C76 36 78 50 68 52 C70 46 68 42 62 42 Z" fill="#F4C430"/><path d="M40 18 C40 8 50 8 50 16 C52 6 62 10 58 18Z" fill="#F4C430"/>`
 };
-const ani=(n,size)=>`<svg class="ani" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${ANIMALS[n]}</svg>`;
-const ANI_LIST=Object.keys(ANIMALS);
+const FRUITS={
+ mangue:`<path d="M54 20 C56 12 66 10 72 14 C66 16 60 18 56 24Z" fill="#2DB84D"/><path d="M50 22 C78 22 88 56 72 78 C58 96 26 90 20 68 C14 46 28 22 50 22Z" fill="#FFA41B"/><path d="M50 22 C66 24 76 40 74 58 C62 40 54 32 50 22Z" fill="#E63946" opacity=".75"/>`,
+ banane:`<path d="M18 30 C24 70 56 88 88 72 C90 78 84 84 76 86 C40 94 10 66 12 30 Z" fill="#FFD60A"/><path d="M18 30 C22 54 40 72 64 76 C40 80 16 60 14 30Z" fill="#E8B100"/><path d="M11 30 L13 22 L19 23 L18 31Z" fill="#6B4E16"/><path d="M84 74 L92 74 L90 79 L84 80Z" fill="#6B4E16"/>`,
+ ananas:`<path d="M50 34 L36 6 L46 20 L50 2 L54 20 L64 6 Z" fill="#2DB84D"/><path d="M50 30 L30 14 L42 30 Z M50 30 L70 14 L58 30Z" fill="#1F8A70"/><ellipse cx="50" cy="64" rx="24" ry="32" fill="#F4B400"/><path d="M32 46 L68 82 M28 60 L60 92 M40 36 L72 68 M68 46 L32 82 M72 60 L40 92 M60 36 L28 68" stroke="#C98A00" stroke-width="2.5"/>`,
+ coco:`<circle cx="50" cy="54" r="38" fill="#7A4E2D"/><path d="M20 40 q8 4 4 10 M76 34 q-6 6 0 10 M30 76 q8 -2 10 6" stroke="#5A3A20" stroke-width="2.5" fill="none"/><circle cx="40" cy="32" r="5" fill="#3B2414"/><circle cx="54" cy="28" r="5" fill="#3B2414"/><circle cx="48" cy="40" r="5" fill="#3B2414"/>`,
+ papaye:`<path d="M50 8 C70 10 82 40 80 64 C78 86 64 96 50 96 C36 96 22 86 20 64 C18 40 30 10 50 8Z" fill="#7CB342"/><path d="M50 16 C66 18 74 42 72 64 C70 82 60 88 50 88 C40 88 30 82 28 64 C26 42 34 18 50 16Z" fill="#FF8A3D"/><ellipse cx="50" cy="62" rx="10" ry="18" fill="#FFB27A"/><g fill="#1B1B1B"><circle cx="46" cy="52" r="2.6"/><circle cx="54" cy="56" r="2.6"/><circle cx="47" cy="62" r="2.6"/><circle cx="54" cy="66" r="2.6"/><circle cx="47" cy="72" r="2.6"/><circle cx="52" cy="76" r="2.6"/></g>`,
+ carambole:`<polygon points="50,6 61,36 94,38 68,58 77,90 50,72 23,90 32,58 6,38 39,36" fill="#D4E157"/><polygon points="50,22 56,40 74,42 60,54 64,72 50,62 36,72 40,54 26,42 44,40" fill="#F0F4C3"/>`
+};
+const PLACES={
+ plage:`<rect width="100" height="100" rx="12" fill="#8ED1FC"/><circle cx="78" cy="22" r="11" fill="#FFD60A"/><rect y="52" width="100" height="18" fill="#1E88E5"/><path d="M0 66 C30 60 70 74 100 64 V100 H0Z" fill="#F6D38B"/><path d="M30 92 C28 72 30 52 36 40" stroke="#8B5A2B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M36 40 C24 34 14 38 10 44 C20 40 28 40 36 42 C30 30 22 26 14 28 C24 28 32 32 36 40 C40 28 50 24 58 26 C48 28 42 34 38 40 C48 36 58 38 62 46 C52 40 44 40 36 42Z" fill="#2DB84D"/>`,
+ volcan:`<rect width="100" height="100" rx="12" fill="#8ED1FC"/><path d="M40 22 C34 14 42 6 50 10 C56 4 66 10 62 18 C70 18 70 28 62 28 H42 C34 28 34 22 40 22Z" fill="#fff"/><path d="M6 100 L38 34 H62 L94 100Z" fill="#6D5A4B"/><path d="M38 34 H62 L56 44 L50 38 L44 44 Z" fill="#4E3F35"/><path d="M0 84 C24 74 76 74 100 84 V100 H0Z" fill="#2DB84D"/>`,
+ cascade:`<rect width="100" height="100" rx="12" fill="#8ED1FC"/><path d="M0 18 H38 V80 H0Z" fill="#2E7D32"/><path d="M62 18 H100 V80 H62Z" fill="#2E7D32"/><path d="M0 18 C10 10 30 10 38 18Z M62 18 C70 10 90 10 100 18Z" fill="#43A047"/><rect x="38" y="18" width="24" height="62" fill="#4FC3F7"/><path d="M44 22 V74 M50 20 V76 M56 22 V74" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/><path d="M0 76 C20 70 80 70 100 76 V100 H0Z" fill="#1E88E5"/><ellipse cx="50" cy="80" rx="20" ry="5" fill="#fff" opacity=".7"/>`,
+ ile:`<rect width="100" height="100" rx="12" fill="#1E88E5"/><circle cx="20" cy="18" r="9" fill="#FFD60A"/><ellipse cx="54" cy="74" rx="34" ry="12" fill="#F6D38B"/><path d="M56 70 C54 56 56 44 60 36" stroke="#8B5A2B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 36 C50 30 42 34 38 40 C46 36 54 36 60 38 C56 28 48 24 42 26 C50 26 56 30 60 36 C64 26 72 22 80 24 C72 26 66 30 62 36 C70 32 78 34 82 40 C74 36 68 36 60 38Z" fill="#2DB84D"/><path d="M10 90 q6 -4 12 0 M70 92 q6 -4 12 0" stroke="#fff" stroke-width="2" fill="none"/>`,
+ foret:`<rect width="100" height="100" rx="12" fill="#A5D6A7"/><path d="M0 60 C20 40 40 50 50 40 C60 50 80 36 100 56 V100 H0Z" fill="#2E7D32"/><path d="M0 78 C24 64 44 76 60 66 C74 74 88 64 100 72 V100 H0Z" fill="#1B5E20"/><path d="M24 96 C22 80 24 66 28 56" stroke="#6D4C41" stroke-width="4" fill="none"/><path d="M28 56 C18 50 10 54 6 60 C14 56 22 56 28 58 C24 48 16 44 10 46 C18 46 24 50 28 56 C32 46 40 42 48 44 C40 46 34 50 30 56 C38 52 46 54 50 60 C42 56 36 56 28 58Z" fill="#43A047"/><circle cx="76" cy="44" r="5" fill="#E63946"/><circle cx="84" cy="50" r="4" fill="#FFD60A"/><circle cx="70" cy="54" r="4" fill="#FF8A3D"/>`
+};
+
+
+const ART={...ANIMALS,...FRUITS,...PLACES};
+const ANAME={colibri:'le colibri',iguane:"l'iguane",tortue:'la tortue',crabe:'le crabe',mangouste:'la mangouste',perroquet:'le perroquet',mangue:'la mangue',banane:'la banane',ananas:"l'ananas",coco:'la noix de coco',papaye:'la papaye',carambole:'la carambole',plage:'la plage',volcan:'le volcan',cascade:'la cascade',ile:"l'île",foret:'la forêt'};
+const bare=k=>ANAME[k].replace(/^(le |la |l')/,'');
+const plur=k=>({ananas:'ananas',coco:'noix de coco'})[k]||bare(k)+'s';
+const ani=(n,size)=>`<svg class="ani" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${ART[n]}</svg>`;
+const ANI_LIST=Object.keys(ANIMALS),FRUIT_LIST=Object.keys(FRUITS),PLACE_LIST=Object.keys(PLACES);
+const groupOf=k=>ANIMALS[k]?ANI_LIST:FRUITS[k]?FRUIT_LIST:PLACE_LIST;
+
 
 /* ---------- les 150 jeux ---------- */
 const WORLDS=[
- {id:'p',name:'Mon prénom',icon:'K',color:'#D62839',ani:'lion'},
- {id:'a',name:"L'alphabet",icon:'A',color:'#2F5FBF',ani:'elephant'},
- {id:'c',name:'Les chiffres',icon:'3',color:'#0F8A6A',ani:'grenouille'},
- {id:'f',name:'Couleurs et formes',icon:'●',color:'#7B3FC4',ani:'chat'},
- {id:'e',name:"Jeux d'éveil",icon:'★',color:'#B4471B',ani:'panda'}];
-const LBL={find1:'Trouve',find2:'Les pièges',orient:"À l'endroit",word:'Dans les mots',flash:'Éclair',afind:'Trouve',nfind:'Trouve',count:'Compte',plus:'Le plus',color:'Couleur',shape:'Forme',combo:'Forme et couleur',n1:'Mon prénom',n2:'Mon prénom, pièges',n3:'1re lettre',n4:'Lettre perdue',n5:'Dans l\'ordre',n6:'Mes lettres',mem2:'Mémoire',cnt:'Compte',ndrag:'Range ton prénom',sort:'Range',count:'Compte',coloc:'Colorie',ombre2:'Les ombres',mem:'Mémoire',trace:'Trace la lettre',puz:'Puzzle',suite:'La suite',ombre:'Les ombres',colo:'Coloriage'};
+ {id:'p',name:'Mon prénom',icon:'K',color:'#D62839',ani:'perroquet'},
+ {id:'a',name:"L'alphabet",icon:'A',color:'#2F5FBF',ani:'tortue'},
+ {id:'c',name:'Les chiffres',icon:'3',color:'#0F8A6A',ani:'crabe'},
+ {id:'f',name:'Couleurs et formes',icon:'●',color:'#7B3FC4',ani:'colibri'},
+ {id:'e',name:"Jeux d'éveil",icon:'★',color:'#B4471B',ani:'iguane'}];
+const LBL={find1:'Trouve',find2:'Les pièges',orient:"À l'endroit",word:'Dans les mots',flash:'Éclair',afind:'Trouve',nfind:'Trouve',count:'Compte',plus:'Le plus',color:'Couleur',shape:'Forme',combo:'Forme et couleur',n1:'Mon prénom',n2:'Mon prénom, pièges',n3:'1re lettre',n4:'Lettre perdue',n5:'Dans l\'ordre',n6:'Mes lettres',mem2:'Mémoire',pick:'Trouve',cnt:'Compte',ndrag:'Range ton prénom',sort:'Range',count:'Compte',coloc:'Colorie',ombre2:'Les ombres',mem:'Mémoire',trace:'Trace la lettre',puz:'Puzzle',suite:'La suite',ombre:'Les ombres',colo:'Coloriage'};
 const G=[];
 const add=(w,type,t,sym,lvl=0)=>G.push({id:`${w}-${type}-${t}-${lvl}`,w,type,t,sym:sym??t,lvl});
 const AFTER=[['n1','n3'],['n6'],['n4'],['n2'],['n5']];
@@ -208,14 +231,13 @@ COLORS.forEach(([n,c])=>add('f','color',n,`<b style="display:block;width:44px;he
 SHAPES.forEach(([n])=>add('f','shape',n,`<span style="display:block;width:48px;height:48px">${svg(n,'currentColor')}</span>`));
 for(let l=0;l<6;l++)add('f','combo','',`<span style="display:block;width:48px;height:48px">${svg(SHAPES[l][0],COLORS[l][1])}</span>`,l);
 
-const ANAME={lion:'le lion',elephant:"l'éléphant",grenouille:'la grenouille',chat:'le chat',panda:'le panda',cochon:'le cochon'};
 const STROKES={K:[[[30,15],[30,85]],[[70,15],[30,55]],[[44,42],[72,85]]],R:[[[30,85],[30,15],[56,15],[68,22],[71,33],[66,44],[54,50],[30,50]],[[50,50],[72,85]]],I:[[[50,15],[50,85]]],S:[[[70,24],[60,15],[40,15],[30,24],[32,38],[50,48],[68,58],[71,74],[60,85],[40,85],[29,76]]],L:[[[32,15],[32,85],[70,85]]],E:[[[68,15],[32,15],[32,85],[68,85]],[[32,50],[60,50]]],'Ÿ':[[[28,24],[50,56]],[[72,24],[50,56]],[[50,56],[50,88]]],N:[[[30,85],[30,15],[70,85],[70,15]]],A:[[[28,85],[50,15],[72,85]],[[37,60],[63,60]]]};
 Object.assign(STROKES,{B:[[[32,15],[32,85]],[[32,15],[55,15],[66,22],[67,35],[56,49],[32,49]],[[32,49],[58,49],[70,58],[70,75],[58,85],[32,85]]],C:[[[70,26],[60,16],[44,14],[32,24],[27,45],[30,68],[42,84],[58,86],[70,76]]],D:[[[32,15],[32,85]],[[32,15],[52,15],[66,26],[71,50],[66,74],[52,85],[32,85]]],F:[[[66,15],[33,15],[33,85]],[[33,49],[58,49]]],G:[[[70,26],[60,16],[44,14],[32,24],[27,45],[30,68],[42,84],[58,86],[70,76],[70,55],[54,55]]],H:[[[30,15],[30,85]],[[70,15],[70,85]],[[30,50],[70,50]]],J:[[[60,15],[60,70],[54,83],[42,86],[32,78]]],M:[[[25,85],[25,15],[50,58],[75,15],[75,85]]],O:[[[50,14],[34,20],[27,38],[27,62],[34,80],[50,86],[66,80],[73,62],[73,38],[66,20],[50,14]]],P:[[[32,85],[32,15],[56,15],[68,22],[70,34],[66,45],[54,50],[32,50]]],Q:[[[50,14],[34,20],[27,38],[27,62],[34,80],[50,86],[66,80],[73,62],[73,38],[66,20],[50,14]],[[55,68],[74,88]]],T:[[[28,15],[72,15]],[[50,15],[50,85]]],U:[[[30,15],[30,65],[38,82],[50,86],[62,82],[70,65],[70,15]]],V:[[[28,15],[50,85],[72,15]]],W:[[[22,15],[36,85],[50,40],[64,85],[78,15]]],X:[[[30,15],[70,85]],[[70,15],[30,85]]],Y:[[[28,15],[50,50]],[[72,15],[50,50]],[[50,50],[50,85]]],Z:[[[30,15],[70,15],[30,85],[70,85]]]});
 Object.assign(STROKES,{'1':[[[35,28],[52,15],[52,85]]],'2':[[[30,30],[38,18],[52,14],[66,20],[70,33],[64,46],[30,85],[72,85]]],'3':[[[30,20],[45,14],[62,16],[70,28],[64,42],[48,48],[66,55],[72,70],[64,83],[46,87],[30,80]]],'4':[[[60,85],[60,15],[28,62],[74,62]]],'5':[[[68,15],[34,15],[31,46],[50,42],[66,50],[71,66],[63,82],[46,87],[30,80]]],'6':[[[64,18],[50,14],[36,24],[30,45],[31,68],[42,84],[58,86],[69,74],[68,58],[56,49],[40,51],[31,62]]],'7':[[[30,15],[70,15],[44,85]]],'8':[[[50,48],[36,40],[34,26],[42,15],[58,15],[66,26],[64,40],[50,48],[34,58],[31,73],[40,86],[60,86],[69,73],[66,58],[50,48]]],'9':[[[68,38],[60,48],[44,50],[33,40],[34,24],[46,14],[62,16],[69,30],[68,55],[62,76],[48,87],[34,82]]]});
 const samp=pts=>{const o=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/4));for(let k=0;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o};
-const pieceSvg=(a,v,n)=>{const z=100/n,x=(v%n)*z,y=Math.floor(v/n)*z;return`<svg viewBox="${x} ${y} ${z} ${z}" preserveAspectRatio="none" aria-hidden="true">${ANIMALS[a]}</svg>`};
-const colorable=a=>`<svg viewBox="0 0 100 100" class="colo">${ANIMALS[a].replace(/fill="(#[0-9A-Fa-f]{6})"/g,(m,c)=>/^#1B1B1B$/i.test(c)?m:'fill="#FFFFFF" stroke="#555" stroke-width="1.2" class="z"')}</svg>`;
-const tok=(k,v)=>`<span class="tk">${k==='c'?`<b style="display:block;width:84%;height:84%;border-radius:50%;background:${v};border:2px solid #8A8A8A55"></b>`:k==='s'?svg(v,'#2F5FBF'):`<svg viewBox="0 0 100 100" aria-hidden="true">${ANIMALS[v]}</svg>`}</span>`;
+const pieceSvg=(a,v,n)=>{const z=100/n,x=(v%n)*z,y=Math.floor(v/n)*z;return`<svg viewBox="${x} ${y} ${z} ${z}" preserveAspectRatio="none" aria-hidden="true">${ART[a]}</svg>`};
+const colorable=a=>`<svg viewBox="0 0 100 100" class="colo">${ART[a].replace(/fill="(#[0-9A-Fa-f]{6})"/g,(m,c)=>/^#1B1B1B$/i.test(c)?m:'fill="#FFFFFF" stroke="#555" stroke-width="1.2" class="z"')}</svg>`;
+const tok=(k,v)=>`<span class="tk">${k==='c'?`<b style="display:block;width:84%;height:84%;border-radius:50%;background:${v};border:2px solid #8A8A8A55"></b>`:k==='s'?svg(v,'#2F5FBF'):`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[v]}</svg>`}</span>`;
 {const E=[[],[],[],[],[],[]];
  for(let t=2;t<=6;t++)E[0].push(['mem',t,String(t*2),0,2]);
  for(const L of NU)E[1].push(['trace',L,L,0,3]);
@@ -232,6 +254,14 @@ const tok=(k,v)=>`<span class="tk">${k==='c'?`<b style="display:block;width:84%;
  for(let l=0;l<5;l++)E[8].push(['cnt','',['1-3','2-5','3-6','4-8','5-10'][l],l,3]);
  for(let l=0;l<3;l++)E[9].push(['coloc','',`<span style="display:block;width:46px;height:46px">${svg(SHAPES[l][0],COLORS[l][1])}</span>`,l,3]);
  for(const [t,l] of [['S',0],['L',0],['S',1],['L',1]])E[10].push(['ombre2',t,t==='L'?'<b style="filter:brightness(0)">K</b>':`<span style="display:block;width:46px;height:46px">${svg(SHAPES[2][0],'#111')}</span>`,l,5]);
+ E.push([]);
+ for(const [t,l,sym] of [['A',0,'perroquet'],['F',0,'mangue'],['P',0,'plage'],['A',1,'iguane'],['F',1,'ananas'],['P',1,'volcan']])E[11].push(['pick',t,`<span style="display:block;width:46px;height:46px">${ani(sym,46)}</span>`,l,5]);
+ for(const [t,l] of [['F',2],['P',2],['F',3],['P',3]])E[0].push(['mem2',t,`<span style="display:block;width:40px;height:40px;margin:auto">${ani(t==='F'?'banane':'cascade',40)}</span><small style="display:block;font-size:13px">${l*2} cartes</small>`,l,2]);
+ for(const a of PLACE_LIST.concat(['ananas','mangue','papaye']))E[2].push(['puz',a,`<span style="display:block;width:46px;height:46px">${ani(a,46)}</span>`,2,2]);
+ for(let l=0;l<3;l++)E[8].push(['cnt','F',`<span style="display:block;width:40px;height:40px;margin:auto">${ani('coco',40)}</span><small style="display:block;font-size:13px">${['1-3','2-5','3-6'][l]}</small>`,l,3]);
+ E[7].push(['sort','K',`<span style="display:flex;justify-content:center">${ani('perroquet',30)}${ani('ananas',30)}</span>`,2,2],['sort','K',`<span style="display:flex;justify-content:center">${ani('crabe',26)}${ani('mangue',26)}${ani('ile',26)}</span>`,3,2]);
+ for(let l=0;l<2;l++)E[4].push(['ombre','F',`<span style="display:block;width:46px;height:46px;filter:brightness(0)">${ani(['banane','ananas'][l],46)}</span>`,l,5]);
+ for(const a of ['mangue','ananas','papaye'])E[5].push(['colo',a,`<span style="display:block;width:46px;height:46px;opacity:.55">${ani(a,46)}</span>`,0,1]);
  let k=0,left=true;while(left){left=false;for(const q of E){if(q[k]){left=true;const[ty,t,sym,l,r]=q[k];add('e',ty,t,sym,l);G[G.length-1].r=r}}k++}}
 
 /* ---------- outils ---------- */
@@ -300,8 +330,10 @@ function makeRound(g,r){
    wrong:el=>`Ça, c'est un ${el.dataset.name}.`}}
  case 'flash':{
   const yes=Math.random()<.5,l=yes?t:rnd(look(t).length?look(t):far(t));
-  return{mode:'flash',ms:[1800,1500,1200,1000,800][r],ask:'La lettre va disparaître !',say:r===0?`Regarde bien. C'était un ${lname(t)} ou pas ?`:'',
-   body:`<div id="flash">${ltr(l,rnd(FONTS))}</div><div class="yns"><button class="yn yes" type="button" data-ok="${yes?1:0}">C'est un ${t}</button><button class="yn nope" type="button" data-ok="${yes?0:1}">Pas un ${t}</button></div>`,
+  const chk='<svg viewBox="0 0 40 40" class="ynic" aria-hidden="true"><path d="M8 21 L17 30 L33 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const crs='<svg viewBox="0 0 40 40" class="ynic" aria-hidden="true"><path d="M10 10 L30 30 M30 10 L10 30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+  return{mode:'flash',ms:[1800,1500,1200,1000,800][r],ask:`La lettre ${tgt(t)} va passer vite !`,say:r===0?`Regarde bien la lettre. Si c'est un ${lname(t)}, touche le bouton vert. Si ce n'est pas un ${lname(t)}, touche le bouton rouge.`:'',
+   body:`<div id="flash">${ltr(l,rnd(FONTS))}</div><div class="yns"><button class="yn yes" type="button" data-ok="${yes?1:0}" aria-label="C'est un ${t}">${chk}<span class="ynl">${t}</span></button><button class="yn nope" type="button" data-ok="${yes?0:1}" aria-label="Pas un ${t}">${crs}<span class="ynl"><s>${t}</s></span></button></div>`,
    right:yes?`Oui, c'était un ${lname(t)} !`:`Bien vu, c'était un ${lname(l)} !`,wrongSay:yes?`Si, c'était un ${lname(t)} !`:`Non, c'était un ${lname(l)}.`}}
  case 'nfind':{
   const n=[3,4,6,6,9][r],ks=r<2?1:2;
@@ -392,9 +424,9 @@ function makeRound(g,r){
     const up=()=>{if(!draw)return;draw=false;check()};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
     z.querySelector('#clr').onclick=()=>{if(over)return;d='';cov=S.map(()=>new Set());ink.setAttribute('d','');guides.forEach(g=>g.classList.remove('ok'))}}}}
  case 'puz':{
-  const n=g.lvl,a=r===0?g.t:rnd(ANI_LIST.filter(x=>x!==g.t)),order=shuffle([...Array(n*n).keys()]);
+  const n=g.lvl,a=r===0?g.t:rnd(groupOf(g.t).filter(x=>x!==g.t)),order=shuffle([...Array(n*n).keys()]);
   return{mode:'custom',ask:'Fais le puzzle',say:r===0?'Fais glisser chaque morceau avec ton doigt, et pose-le à sa place sur le dessin !':'Un autre puzzle ! Fais glisser les morceaux.',
-   body:`<div class="board" style="--n:${n}"><svg class="pzg" viewBox="0 0 100 100" aria-hidden="true">${ANIMALS[a]}</svg>${[...Array(n*n).keys()].map(i=>`<div class="slot2" data-s="${i}"></div>`).join('')}</div><div class="tray" style="--tc:${n===2?4:5}">${order.map(v=>`<div class="pc2" data-v="${v}">${pieceSvg(a,v,n)}</div>`).join('')}</div>`,
+   body:`<div class="board" style="--n:${n}"><svg class="pzg" viewBox="0 0 100 100" aria-hidden="true">${ART[a]}</svg>${[...Array(n*n).keys()].map(i=>`<div class="slot2" data-s="${i}"></div>`).join('')}</div><div class="tray" style="--tc:${n===2?4:5}">${order.map(v=>`<div class="pc2" data-v="${v}">${pieceSvg(a,v,n)}</div>`).join('')}</div>`,
    mount(z,done){const board=z.querySelector('.board');let left=n*n,sel=null;
     const place=(pc,slot)=>{slot.appendChild(pc);pc.style.transform='';pc.classList.add('placed');pc.classList.remove('sel','drag');beep(true);react('hop');left--;if(left===0){board.classList.add('done');done('Bravo ! Le puzzle est fini !')}};
     const slotAt=(x,y)=>[...z.querySelectorAll('.slot2')].find(q=>{const b=q.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom});
@@ -427,9 +459,9 @@ function makeRound(g,r){
     z.querySelector('#rep').onclick=()=>play('');window.__rep=()=>play('');play(intro)},
    right:`Bravo ! Après, c'est ${nm(ans)} !`,wrong:el=>{setTimeout(()=>window.__rep&&window.__rep(),2200);return`Non, ce n'est pas ${el.dataset.name}. Écoute encore la chanson.`}}}
  case 'ombre':{
-  const n=g.lvl<2?3:4,flip=g.lvl>=3,a=rnd(ANI_LIST),opts=shuffle([a,...pick(ANI_LIST.filter(x=>x!==a),n-1)]);
+  const GL=g.t==='F'?FRUIT_LIST:ANI_LIST,n=g.lvl<2?3:4,flip=g.lvl>=3,a=rnd(GL),opts=shuffle([a,...pick(GL.filter(x=>x!==a),n-1)]);
   return{mode:'single',ask:'Trouve son ombre',say:`Voici ${ANAME[a]}. Trouve son ombre !`,
-   body:`<div class="dots" style="min-height:0">${ani(a,150)}</div><div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${ANAME[o]}"><span class="sil" style="transform:${flip&&Math.random()<.5?'scaleX(-1)':'none'}"><svg viewBox="0 0 100 100" aria-hidden="true">${ANIMALS[o]}</svg></span></button>`).join('')}</div>`,
+   body:`<div class="dots" style="min-height:0">${ani(a,150)}</div><div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${ANAME[o]}"><span class="sil" style="transform:${flip&&Math.random()<.5?'scaleX(-1)':'none'}"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[o]}</svg></span></button>`).join('')}</div>`,
    right:`Oui ! C'est l'ombre de ${ANAME[a].replace(/^le /,'').replace(/^la /,'').replace(/^l'/,'')} !`.replace("de éléphant","de l'éléphant"),wrong:el=>`Non, ça c'est l'ombre d'un autre animal. Regarde bien la forme.`}}
  case 'colo':{
   return{mode:'custom',ask:`Colorie ${ANAME[g.t]}`,say:'Choisis une couleur, puis touche le dessin pour le colorier. Quand tu as fini, appuie sur j\'ai fini !',
@@ -443,9 +475,10 @@ function makeRound(g,r){
   if(t==='L')items=pick(NU,Math.min(pairs,NU.length)).map(l=>[[l,`<b class="mf" style="color:${rnd(PAL)}">${l}</b>`,lname(l)],[l,`<b class="mf" style="color:${rnd(PAL)};font-family:'Lilita One',sans-serif">${l}</b>`,lname(l)]]);
   else if(t==='N')items=pick([1,2,3,4,5,6],pairs).map(n=>[[n,`<b class="mf">${n}</b>`,String(n)],[n,dotsHtml(n,rnd(PAL)),String(n)]]);
   else if(t==='C')items=pick(COLORS.slice(0,8),pairs).map(([n,c])=>[[n,svg('rond',c),n],[n,svg(rnd(SHAPES)[0],c),n]]);
+  else if(t==='F'||t==='P')items=pick(t==='F'?FRUIT_LIST:PLACE_LIST,pairs).map(k=>[[k,`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`,ANAME[k]],[k,`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`,ANAME[k]]]);
   else items=pick(SHAPES.map(x=>x[0]),pairs).map(n=>[[n,svg(n,rnd(PAL)),n],[n,svg(n,rnd(PAL)),n]]);
   const list=shuffle(items.flat());
-  const what={L:'les lettres pareilles',N:'le chiffre et ses ronds',C:'les couleurs pareilles',S:'les formes pareilles'}[t];
+  const what={L:'les lettres pareilles',N:'le chiffre et ses ronds',C:'les couleurs pareilles',S:'les formes pareilles',F:'les fruits pareils',P:'les lieux pareils'}[t];
   return{mode:'custom',ask:'Trouve les paires',say:r===0?`Retourne les cartes et trouve ${what} !`:'Encore une partie !',
    body:`<div class="grid" style="--c:${pairs<=2?2:pairs===3?3:4}">${list.map(([k,h,n])=>`<button class="t card" type="button" data-a="${k}" data-n="${n}"><span class="back">?</span><span class="face fc">${h}</span></button>`).join('')}</div>`,
    mount(z,done){let open=[],found=0,lock=false;z.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('up'))return;c.classList.add('up');say(c.dataset.n);open.push(c);
@@ -457,17 +490,18 @@ function makeRound(g,r){
    body:`<div class="slots">${NL.map((l,i)=>`<span class="slot dt ${ghost?'ghost':''}" data-i="${i}">${ghost?l:''}</span>`).join('')}</div><div class="wrow">${shuffle(NL.map((l,i)=>[l,i])).map(([l,i])=>`<div class="t dg" data-l="${l}" data-i="${i}">${ltr(l,'Fredoka')}</div>`).join('')}</div>`,
    mount(z,done){let left=NL.length;dragify(z,(pc,tg)=>{if(!tg.classList.contains('slot')||tg.classList.contains('full'))return false;return NL[+tg.dataset.i]===pc.dataset.l?true:`Non, ici il faut le ${lname(NL[+tg.dataset.i])}.`},(pc,tg)=>{tg.textContent=pc.dataset.l;tg.className='slot dt full';pc.style.visibility='hidden';say(lname(pc.dataset.l));if(--left===0)done(`Bravo ! Tu as écrit ton prénom : ${DISP} !`)})}}}
  case 'sort':{
-  const nb=g.lvl,isC=g.t==='C';
-  const keys=isC?pick(COLORS.slice(0,7),nb):pick(SHAPES,nb).map(x=>[x[0],x[0]]);
+  const nb=g.lvl,isC=g.t==='C',isK=g.t==='K';
+  const CAT=[['les animaux',ANI_LIST],['les fruits',FRUIT_LIST],['les lieux',PLACE_LIST]];
+  const keys=isK?CAT.slice(0,nb).map(c=>[c[0],c[0]]):isC?pick(COLORS.slice(0,7),nb):pick(SHAPES,nb).map(x=>[x[0],x[0]]);
   const items=shuffle([...keys,...Array.from({length:nb*2},()=>rnd(keys))]);
-  const draw=(k)=>isC?svg(rnd(['rond','carré','étoile']),k[1]):svg(k[0],rnd(PAL));
-  return{mode:'custom',ask:isC?'Range par couleur':'Range par forme',say:r===0?(isC?'Fais glisser chaque objet dans le panier de la même couleur !':'Fais glisser chaque forme dans le bon panier !'):'Encore ! Range tout.',
-   body:`<div class="bins" style="--b:${nb}">${keys.map(k=>`<div class="bin dt" data-k="${k[0]}"><span class="lab">${isC?svg('rond',k[1]):svg(k[0],'#9097AA')}</span><span class="nm2">${k[0]}</span><span class="in"></span></div>`).join('')}</div><div class="wrow">${items.map(k=>`<div class="t dg" data-k="${k[0]}">${draw(k)}</div>`).join('')}</div>`,
-   mount(z,done){let left=items.length;dragify(z,(pc,tg)=>{if(!tg.classList.contains('bin'))return false;return tg.dataset.k===pc.dataset.k?true:`Non, ça c'est ${pc.dataset.k}. Cherche le panier ${pc.dataset.k}.`},(pc,tg)=>{tg.querySelector('.in').appendChild(pc);say(pc.dataset.k);if(--left===0)done('Bravo ! Tout est bien rangé !')})}}}
+  const used=new Set();const draw=(k)=>{if(isK){const L=CAT.find(c=>c[0]===k[0])[1];let x=rnd(L);for(let i=0;i<6&&used.has(x);i++)x=rnd(L);used.add(x);return`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[x]}</svg>`}return isC?svg(rnd(['rond','carré','étoile']),k[1]):svg(k[0],rnd(PAL))};
+  return{mode:'custom',ask:isK?'Range : animaux, fruits, lieux':isC?'Range par couleur':'Range par forme',say:r===0?(isK?'Range chaque image dans le bon panier : les animaux avec les animaux, les fruits avec les fruits !':isC?'Fais glisser chaque objet dans le panier de la même couleur !':'Fais glisser chaque forme dans le bon panier !'):'Encore ! Range tout.',
+   body:`<div class="bins" style="--b:${nb}">${keys.map(k=>`<div class="bin dt" data-k="${k[0]}"><span class="lab">${isK?`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[{'les animaux':'perroquet','les fruits':'ananas','les lieux':'plage'}[k[0]]]}</svg>`:isC?svg('rond',k[1]):svg(k[0],'#9097AA')}</span><span class="nm2">${k[0]}</span><span class="in"></span></div>`).join('')}</div><div class="wrow">${items.map(k=>`<div class="t dg" data-k="${k[0]}">${draw(k)}</div>`).join('')}</div>`,
+   mount(z,done){let left=items.length;dragify(z,(pc,tg)=>{if(!tg.classList.contains('bin'))return false;return tg.dataset.k===pc.dataset.k?true:(isK?`Non, ça va avec ${pc.dataset.k}.`:`Non, ça c'est ${pc.dataset.k}. Cherche le panier ${pc.dataset.k}.`)},(pc,tg)=>{tg.querySelector('.in').appendChild(pc);if(!isK)say(pc.dataset.k);if(--left===0)done('Bravo ! Tout est bien rangé !')})}}}
  case 'cnt':{
-  const [lo,hi]=[[1,3],[2,5],[3,6],[4,8],[5,10]][g.lvl],N=lo+Math.floor(Math.random()*(hi-lo+1)),a=rnd(ANI_LIST);
-  return{mode:'custom',ask:`Mets ${N} dans le panier`,say:`Mets ${N} ${ANAME[a].replace(/^(le |la |l')/,'')}${N>1?'s':''} dans le panier !`,
-   body:`<div class="bin dt big1" data-k="x"><span class="bignum">${N}</span><span class="in"></span></div><div class="wrow">${Array.from({length:Math.max(N+3,6)},()=>`<div class="t dg sm"><svg viewBox="0 0 100 100" aria-hidden="true">${ANIMALS[a]}</svg></div>`).join('')}</div>`,
+  const [lo,hi]=[[1,3],[2,5],[3,6],[4,8],[5,10]][g.lvl],N=lo+Math.floor(Math.random()*(hi-lo+1)),a=rnd(g.t==='F'?FRUIT_LIST:ANI_LIST);
+  return{mode:'custom',ask:`Mets ${N} dans le panier`,say:`Mets ${N} ${N>1?plur(a):bare(a)} dans le panier !`,
+   body:`<div class="bin dt big1" data-k="x"><span class="bignum">${N}</span><span class="in"></span></div><div class="wrow">${Array.from({length:Math.max(N+3,6)},()=>`<div class="t dg sm"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[a]}</svg></div>`).join('')}</div>`,
    mount(z,done){let c=0;dragify(z,(pc,tg)=>c<N&&tg.classList.contains('bin'),(pc,tg)=>{tg.querySelector('.in').appendChild(pc);c++;say(String(c));if(c===N){z.querySelectorAll('.dg:not(.placed)').forEach(x=>x.style.opacity=.3);setTimeout(()=>done(`Bravo ! Il y en a ${N} !`),600)}})}}}
  case 'coloc':{
   const n=[2,3,4][g.lvl],shp=pick(SHAPES.map(x=>x[0]),n),cols=pick(COLORS.slice(0,7),n),tasks=shuffle(shp.map((sh,i)=>[sh,cols[i]]));
@@ -492,6 +526,11 @@ function makeRound(g,r){
   return{mode:'single',ask:'Trouve son ombre',say:isL?`Voici la lettre ${lname(a)}. Trouve son ombre !`:`Voici ${SHAPE_ART[a]==='l\''?'l\'':'le '}${a}. Trouve son ombre !`,
    body:`<div class="dots" style="min-height:0">${big}</div><div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${isL?lname(o):o}"><span class="sil" style="${isL&&g.lvl>0?`transform:rotate(${rnd([0,0,90,180])}deg)`:''}">${sh(o)}</span></button>`).join('')}</div>`,
    right:'Oui, c\'est la bonne ombre !',wrong:el=>`Non, ça c'est l'ombre ${isL?'du '+el.dataset.name:'d\'un '+el.dataset.name}. Regarde bien.`}}
+ case 'pick':{
+  const GL={A:ANI_LIST,F:FRUIT_LIST,P:PLACE_LIST}[g.t],n=g.lvl?4:3,a=rnd(GL),opts=shuffle([a,...pick(GL.filter(x=>x!==a),n-1)]);
+  return{mode:'single',ask:`Trouve ${ANAME[a]}`,say:`Trouve ${ANAME[a]} !`,
+   body:`<div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${ANAME[o]}"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:86%;height:86%">${ART[o]}</svg></button>`).join('')}</div>`,
+   right:`Bravo ! C'est ${ANAME[a]} !`,wrong:el=>`Non, ça c'est ${el.dataset.name}. Cherche ${ANAME[a]}.`}}
  case 'n6':{
   const mine=pick(NU,Math.min(3,NU.length)),others=AZ.filter(x=>!NL.includes(x)&&!NL.map(BASE).includes(x)&&x!=='Y');
   const cells=shuffle([...mine,...pick(others,r<2?3:6)]);
@@ -567,6 +606,7 @@ document.addEventListener('click',e=>{
  if(!spec||busy||!win.hidden)return;
  if(spec.mode==='custom')return;
  const b=e.target.closest('#zone button');if(!b||b.classList.contains('found'))return;
+ if(spec.mode!=='order'&&!('ok' in b.dataset))return;
  if(spec.mode==='order'){
   if(NL[+b.dataset.i]===NL[ord]){b.classList.add('found');b.style.visibility='hidden';const sl=document.querySelectorAll('.slot')[ord];sl.textContent=NL[ord];sl.className='slot full';ord++;beep(true);
    if(ord>=NL.length)gain('Bravo ! Ton prénom est bien rangé !');else say(lname(NL[ord-1]))}
