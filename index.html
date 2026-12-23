@@ -94,7 +94,7 @@ h1 span{color:var(--k)}
 #tr{width:100%;aspect-ratio:1;touch-action:none;display:block}
 .guide{fill:none;stroke:light-dark(#E2E5F0,#3B4285);stroke-width:15;stroke-linecap:round;stroke-linejoin:round}.guide.ok{stroke:#9BE3B5}
 .dash{fill:none;stroke:#9097AA;stroke-width:1;stroke-dasharray:3 3}.dot2{fill:light-dark(#E2E5F0,#3B4285)}
-.start{fill:#1FA35B}.num{font:700 6px Fredoka,sans-serif;fill:#fff;text-anchor:middle}
+.mk{fill:none;stroke:light-dark(#B9C0D4,#5A62A8);stroke-width:5;stroke-linecap:round}.start{fill:#1FA35B}.num{font:700 6px Fredoka,sans-serif;fill:#fff;text-anchor:middle}
 #ink{fill:none;stroke:var(--k);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .puz{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;max-width:440px;margin:0 auto;background:var(--card);padding:8px;border-radius:24px;transition:gap .3s}
 .pc{aspect-ratio:1;background:light-dark(#FFF3C4,#3B4285);border-radius:8px;padding:0;overflow:hidden}.pc svg{width:100%;height:100%;display:block}
@@ -147,14 +147,21 @@ h1 span{color:var(--k)}
 <script>
 {
 /* ---------- données ---------- */
-const NAME='KRISLEŸNA';
+let DISP='Krisleÿna';try{DISP=localStorage.getItem('jeux-prenom')||'Krisleÿna'}catch(e){}
+const BASE=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const NAME=DISP.toUpperCase().replace(/[^A-ZÀ-ÖØ-ÞŸŒÆ]/g,'');
 const NL=[...NAME];
+const NU=[...new Set(NL)];
+const DE=/^[AEIOUYÀ-ÆÈ-ÏÒ-ÖÙ-Ü]/i.test(DISP)?"d'":'de ';
+try{document.title='Les jeux '+DE+DISP}catch(e){}
 const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const LN={A:'a',B:'bé',C:'cé',D:'dé',E:'e',F:'effe',G:'gé',H:'ache',I:'i',J:'ji',K:'ka',L:'elle',M:'aime',N:'aine',O:'o',P:'pé',Q:'ku',R:'erre',S:'esse',T:'té',U:'u',V:'vé',W:'double vé',X:'ixe',Y:'i grec',Z:'zède','Ÿ':'i grec'};
+const LN={A:'a',B:'bé',C:'cé',D:'dé',E:'e',F:'effe',G:'gé',H:'ache',I:'i',J:'ji',K:'ka',L:'elle',M:'aime',N:'aine',O:'o',P:'pé',Q:'ku',R:'erre',S:'esse',T:'té',U:'u',V:'vé',W:'double vé',X:'ixe',Y:'i grec',Z:'zède','Ÿ':'i grec','É':'é','È':'è','Ê':'è','Ë':'e tréma','Ï':'i tréma','Î':'i','Ç':'c cédille','Ô':'o','Ü':'u','À':'a','Â':'a'};
 const LOOK={A:'VHMNR',B:'PRDE',C:'GOQU',D:'OPBQ',E:'FBLH',F:'EPTL',G:'CQOS',H:'NAKM',I:'LTJ',J:'ILU',K:'XRHNYV',L:'IEFT',M:'NWHV',N:'MHZVK',O:'QCDU',P:'RBFD',Q:'OGC',R:'PBKA',S:'ZCG',T:'IFLY',U:'VOJ',V:'UYAW',W:'MVN',X:'KYZ',Y:'VXTK',Z:'SNX','Ÿ':'VXTK'};
 const WORDS={K:['KIWI','KOALA','KAYAK','ANORAK','HOCKEY','KETCHUP','KANGOUROU','KAKI'],R:['ROBOT','RAT','ROUGE','ARBRE','POIRE','RIRE','TORTUE','CAROTTE'],I:['LIT','NID','RIZ','SIROP','PIANO','TIGRE','AMI','PIRATE'],S:['SOLEIL','SAC','SOURIS','SEL','ASSIETTE','BUS','OURS','SALADE'],L:['LUNE','LION','LAIT','LIT','BALLE','POULE','LOUP','LAPIN'],E:['ESCARGOT','ELLE','TERRE','ARBRE','POMME','LUNE','MER','SEL'],'Ÿ':['PYJAMA','YAOURT','CRAYON','YOYO','LYNX','PONEY','HOCKEY','YEUX'],N:['NEZ','NID','LUNE','NUAGE','BANANE','NAPPE','NOUNOURS','CANARD'],A:['AVION','ANANAS','SAC','BALLE','CHAT','LAPIN','PAPA','MAMAN']};
-const OTHERS=['RAYAN','YANIS','HUGO','NOÉMIE','XAVIER','MAËLYS','NATHAN','LÉA','ZOÉ','HÉLÈNE','ISAAC','EMMA','LÉO','INÈS'];
-const KNAMES=['KÉVIN','KAÏS','KYLIAN','KENZA'];
+const FIRST=['ADAM','ALICE','AMBRE','ANNA','ARTHUR','BAPTISTE','BASTIEN','CAMILLE','CHLOÉ','CLARA','DAVID','DIANE','ÉLISE','EMMA','ENZO','ÉVA','FANNY','FLORA','GABRIEL','GIULIA','HUGO','HÉLÈNE','INÈS','ISAAC','JADE','JULES','KAÏS','KENZA','KÉVIN','KYLIAN','LÉA','LÉO','LOUIS','LOU','MAËLYS','MANON','MILA','NATHAN','NOAH','NOÉMIE','OCÉANE','OSCAR','PAUL','PAULINE','QUENTIN','RAPHAËL','RAYAN','ROSE','SACHA','SARAH','THÉO','TIMÉO','UGO','VICTOR','VIOLETTE','WILLIAM','XAVIER','YANIS','YASMINE','ZOÉ','ZOHRA'];
+Object.assign(WORDS,{B:['BUS','BALLE','BATEAU','BANANE','BOBO','ROBOT','ABEILLE','BOL'],C:['CHAT','CANARD','CAROTTE','COCHON','SAC','CADEAU','CUBE','COQ'],D:['DODO','DOUDOU','DENT','DRAGON','RADIS','DINO','DAME','MODE'],F:['FEU','FLEUR','FUSEE','FRAISE','GIRAFE','CAFE','FORT','FILLE'],G:['GATEAU','GARE','GOMME','GOUTTE','TIGRE','BAGUE','GLACE','LEGO'],H:['HIBOU','HOCKEY','HERISSON','HUIT','HOTEL','CHAT','HUILE','HAMAC'],J:['JUS','JUPE','JOUET','JAUNE','PYJAMA','JOUR','JEU','JARDIN'],M:['MAMAN','MER','MOTO','MOUTON','POMME','LAMPE','MAIN','MIEL'],O:['OURS','OIE','OLIVE','ORANGE','MOTO','ROBOT','VELO','BOL'],P:['PAPA','POMME','PAIN','POULE','PIRATE','LAPIN','PIZZA','PULL'],Q:['COQ','QUATRE','QUILLE','CINQ','QUEUE','BARQUE','PIQUE','MASQUE'],T:['TOMATE','TORTUE','TRAIN','TAPIS','TETE','PATATE','TIGRE','TASSE'],U:['BUS','LUNE','JUS','NUAGE','PULL','TUBE','PRUNE','MUR'],V:['VACHE','VELO','VERT','VIOLON','AVION','CAVE','LAVE','VASE'],W:['WAGON','KIWI','WAPITI','SANDWICH','WIFI','WOK'],X:['TAXI','BOXE','SIX','DIX','XYLOPHONE','LUXE','FIXE','AXE'],Y:WORDS['Ÿ'],Z:['ZOO','ZEBRE','ZERO','PIZZA','GAZ','ZIGZAG','LEZARD','RIZ'],'É':['ÉTÉ','BÉBÉ','CAFÉ','VÉLO','ÉCOLE','FÉE','ÉTOILE','PÉPÉ']});
+const OTHERS=FIRST.filter(n=>BASE(n[0])!==BASE(NAME[0])&&n!==NAME);
+const KNAMES=FIRST.filter(n=>BASE(n[0])===BASE(NAME[0])&&n!==NAME);
 const FONTS=["Fredoka","'Lilita One'","'Roboto Slab'","'Patrick Hand'","Oswald"];
 const PAL=['#E63946','#2A9D8F','#457B9D','#9B5DE5','#E76F51','#F15BB5','#1D3557','#D62F7F'];
 const COLORS=[['rouge','#E63946'],['bleu','#1E6FD9'],['jaune','#FFD60A'],['vert','#2DB84D'],['orange','#FF8C1A'],['violet','#8E44DD'],['rose','#FF6FB5'],['noir','#222222'],['blanc','#FFFFFF'],['marron','#8B5A2B']];
@@ -189,8 +196,9 @@ const WORLDS=[
 const LBL={find1:'Trouve',find2:'Les pièges',orient:"À l'endroit",word:'Dans les mots',flash:'Éclair',afind:'Trouve',nfind:'Trouve',count:'Compte',plus:'Le plus',color:'Couleur',shape:'Forme',combo:'Forme et couleur',n1:'Mon prénom',n2:'Mon prénom, pièges',n3:'1re lettre',n4:'Lettre perdue',n5:'Dans l\'ordre',n6:'Mes lettres',mem2:'Mémoire',cnt:'Compte',ndrag:'Range ton prénom',sort:'Range',count:'Compte',coloc:'Colorie',ombre2:'Les ombres',mem:'Mémoire',trace:'Trace la lettre',puz:'Puzzle',suite:'La suite',ombre:'Les ombres',colo:'Coloriage'};
 const G=[];
 const add=(w,type,t,sym,lvl=0)=>G.push({id:`${w}-${type}-${t}-${lvl}`,w,type,t,sym:sym??t,lvl});
-const AFTER={K:['n1','n3'],R:['n6'],I:['n4'],S:['n2'],L:['n5']};
-for(const L of NL){for(const ty of ['find1','find2','orient','word','flash'])add('p',ty,L);(AFTER[L]||[]).forEach(n=>add('p',n,'',NAME[0]))}
+const AFTER=[['n1','n3'],['n6'],['n4'],['n2'],['n5']];
+NU.forEach((L,i)=>{for(const ty of ['find1','find2','orient','word','flash'])if(ty!=='orient'||validTr(L).length)add('p',ty,L);(AFTER[i]||[]).forEach(n=>add('p',n,'',NAME[0]))});
+for(let i=NU.length;i<AFTER.length;i++)AFTER[i].forEach(n=>add('p',n,'',NAME[0]));
 add('p','n1','',NAME[0],1);
 for(const L of AZ){add('a','afind',L);add('a','flash',L)}
 for(let n=1;n<=10;n++){add('c','nfind',n);add('c','count',n)}
@@ -202,6 +210,7 @@ for(let l=0;l<6;l++)add('f','combo','',`<span style="display:block;width:48px;he
 
 const ANAME={lion:'le lion',elephant:"l'éléphant",grenouille:'la grenouille',chat:'le chat',panda:'le panda',cochon:'le cochon'};
 const STROKES={K:[[[30,15],[30,85]],[[70,15],[30,55]],[[44,42],[72,85]]],R:[[[30,85],[30,15],[56,15],[68,22],[71,33],[66,44],[54,50],[30,50]],[[50,50],[72,85]]],I:[[[50,15],[50,85]]],S:[[[70,24],[60,15],[40,15],[30,24],[32,38],[50,48],[68,58],[71,74],[60,85],[40,85],[29,76]]],L:[[[32,15],[32,85],[70,85]]],E:[[[68,15],[32,15],[32,85],[68,85]],[[32,50],[60,50]]],'Ÿ':[[[28,24],[50,56]],[[72,24],[50,56]],[[50,56],[50,88]]],N:[[[30,85],[30,15],[70,85],[70,15]]],A:[[[28,85],[50,15],[72,85]],[[37,60],[63,60]]]};
+Object.assign(STROKES,{B:[[[32,15],[32,85]],[[32,15],[55,15],[66,22],[67,35],[56,49],[32,49]],[[32,49],[58,49],[70,58],[70,75],[58,85],[32,85]]],C:[[[70,26],[60,16],[44,14],[32,24],[27,45],[30,68],[42,84],[58,86],[70,76]]],D:[[[32,15],[32,85]],[[32,15],[52,15],[66,26],[71,50],[66,74],[52,85],[32,85]]],F:[[[66,15],[33,15],[33,85]],[[33,49],[58,49]]],G:[[[70,26],[60,16],[44,14],[32,24],[27,45],[30,68],[42,84],[58,86],[70,76],[70,55],[54,55]]],H:[[[30,15],[30,85]],[[70,15],[70,85]],[[30,50],[70,50]]],J:[[[60,15],[60,70],[54,83],[42,86],[32,78]]],M:[[[25,85],[25,15],[50,58],[75,15],[75,85]]],O:[[[50,14],[34,20],[27,38],[27,62],[34,80],[50,86],[66,80],[73,62],[73,38],[66,20],[50,14]]],P:[[[32,85],[32,15],[56,15],[68,22],[70,34],[66,45],[54,50],[32,50]]],Q:[[[50,14],[34,20],[27,38],[27,62],[34,80],[50,86],[66,80],[73,62],[73,38],[66,20],[50,14]],[[55,68],[74,88]]],T:[[[28,15],[72,15]],[[50,15],[50,85]]],U:[[[30,15],[30,65],[38,82],[50,86],[62,82],[70,65],[70,15]]],V:[[[28,15],[50,85],[72,15]]],W:[[[22,15],[36,85],[50,40],[64,85],[78,15]]],X:[[[30,15],[70,85]],[[70,15],[30,85]]],Y:[[[28,15],[50,50]],[[72,15],[50,50]],[[50,50],[50,85]]],Z:[[[30,15],[70,15],[30,85],[70,85]]]});
 Object.assign(STROKES,{'1':[[[35,28],[52,15],[52,85]]],'2':[[[30,30],[38,18],[52,14],[66,20],[70,33],[64,46],[30,85],[72,85]]],'3':[[[30,20],[45,14],[62,16],[70,28],[64,42],[48,48],[66,55],[72,70],[64,83],[46,87],[30,80]]],'4':[[[60,85],[60,15],[28,62],[74,62]]],'5':[[[68,15],[34,15],[31,46],[50,42],[66,50],[71,66],[63,82],[46,87],[30,80]]],'6':[[[64,18],[50,14],[36,24],[30,45],[31,68],[42,84],[58,86],[69,74],[68,58],[56,49],[40,51],[31,62]]],'7':[[[30,15],[70,15],[44,85]]],'8':[[[50,48],[36,40],[34,26],[42,15],[58,15],[66,26],[64,40],[50,48],[34,58],[31,73],[40,86],[60,86],[69,73],[66,58],[50,48]]],'9':[[[68,38],[60,48],[44,50],[33,40],[34,24],[46,14],[62,16],[69,30],[68,55],[62,76],[48,87],[34,82]]]});
 const samp=pts=>{const o=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/4));for(let k=0;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o};
 const pieceSvg=(a,v,n)=>{const z=100/n,x=(v%n)*z,y=Math.floor(v/n)*z;return`<svg viewBox="${x} ${y} ${z} ${z}" preserveAspectRatio="none" aria-hidden="true">${ANIMALS[a]}</svg>`};
@@ -209,7 +218,7 @@ const colorable=a=>`<svg viewBox="0 0 100 100" class="colo">${ANIMALS[a].replace
 const tok=(k,v)=>`<span class="tk">${k==='c'?`<b style="display:block;width:84%;height:84%;border-radius:50%;background:${v};border:2px solid #8A8A8A55"></b>`:k==='s'?svg(v,'#2F5FBF'):`<svg viewBox="0 0 100 100" aria-hidden="true">${ANIMALS[v]}</svg>`}</span>`;
 {const E=[[],[],[],[],[],[]];
  for(let t=2;t<=6;t++)E[0].push(['mem',t,String(t*2),0,2]);
- for(const L of NL)E[1].push(['trace',L,L,0,3]);
+ for(const L of NU)E[1].push(['trace',L,L,0,3]);
  for(const a of ANI_LIST)E[2].push(['puz',a,`<span style="display:block;width:46px;height:46px">${ani(a,46)}</span>`,2,2]);
  for(let l=0;l<6;l++)E[3].push(['suite','',['AB?','AAB?','ABC?','ABB?','AABB?','?'][l],l,5]);
  for(let l=0;l<4;l++)E[4].push(['ombre','',`<span style="display:block;width:46px;height:46px;filter:brightness(0)">${ani(ANI_LIST[l],46)}</span>`,l,5]);
@@ -218,7 +227,7 @@ const tok=(k,v)=>`<span class="tk">${k==='c'?`<b style="display:block;width:84%;
  for(const d of '123456789')E[1].push(['trace',d,d,0,3]);
  E.push([],[],[],[],[]);
  for(const [t,sym] of [['L','K'],['N','3'],['C','●'],['S','▲']])for(const l of [2,3])E[0].push(['mem2',t,`${sym}<small style="display:block;font-size:13px">${l*2} cartes</small>`,l,2]);
- E[6].push(['ndrag','','KR',0,2],['ndrag','','KR?',1,3]);
+ E[6].push(['ndrag','',NAME.slice(0,2),0,2],['ndrag','',NAME.slice(0,2)+'?',1,3]);
  for(const [t,l] of [['C',2],['S',2],['C',3],['S',3]])E[7].push(['sort',t,t==='C'?'●●':'▲■',l,2]);
  for(let l=0;l<5;l++)E[8].push(['cnt','',['1-3','2-5','3-6','4-8','5-10'][l],l,3]);
  for(let l=0;l<3;l++)E[9].push(['coloc','',`<span style="display:block;width:46px;height:46px">${svg(SHAPES[l][0],COLORS[l][1])}</span>`,l,3]);
@@ -231,8 +240,8 @@ const app=$('#app'),win=$('#win');
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuffle(a).slice(0,n);
-const far=t=>AZ.filter(x=>x!==t&&!(LOOK[t]||'').includes(x)&&x!=='Y');
-const look=t=>[...(LOOK[t]||'')].filter(x=>x!==t);
+const far=t=>AZ.filter(x=>x!==t&&x!==BASE(t)&&!(LOOK[t]||LOOK[BASE(t)]||'').includes(x)&&x!=='Y');
+const look=t=>[...(LOOK[t]||LOOK[BASE(t)]||'')].filter(x=>x!==t&&x!==BASE(t));
 let sound=true,voice=null,ac=null;
 let voices=[];
 function pickVoice(){try{const sc=x=>(/premium/i.test(x.name+x.voiceURI)?4:0)+(/enhanced|améliorée|amelioree|neural|natural|online/i.test(x.name+x.voiceURI)?3:0)+(/fr[-_]FR/i.test(x.lang)?1:0);
@@ -283,8 +292,8 @@ function makeRound(g,r){
    body:`<div class="grid">${cells.map(([tr,l])=>tile(l,l===t&&!tr,ltr(l,rnd(FONTS),null,tr),'',tr?'tr:'+(trs.find(x=>x[0]===tr)||['','à l\'envers'])[1]:lname(l))).join('')}</div>`,
    wrong:el=>el.dataset.name.startsWith('tr:')?`Ce ${lname(t)} est ${el.dataset.name.slice(3)}. Cherche-le bien droit.`:`Ça, c'est un ${el.dataset.name}.`}}
  case 'word':{
-  const target=t==='Ÿ'?'Y':t;
-  const w=WORDS[t][r%WORDS[t].length*0+Math.floor(Math.random()*WORDS[t].length)];
+  const key=WORDS[t]?t:BASE(t),target=key==='Ÿ'?'Y':key,WL=WORDS[key==='Ÿ'?'Ÿ':key]||WORDS.A;
+  const w=rnd(WL.filter(x=>x.includes(target)).length?WL.filter(x=>x.includes(target)):WL);
   const letters=[...w],need=letters.filter(c=>c===target).length,f=rnd(FONTS);
   return{mode:'multi',need,ask:`Trouve ${need>1?'tous les':'le'} ${tgt(target)} du mot`,say:`Voici le mot ${w.toLowerCase()}. Touche ${need>1?'tous les':'le'} ${lname(target)}.`,
    body:`<div class="wrow">${letters.map(l=>tile(l,l===target,ltr(l,f,'currentColor'),'',lname(l))).join('')}</div>`,
@@ -342,11 +351,11 @@ function makeRound(g,r){
    wrong:el=>`Ça, c'est un ${el.dataset.name}. Regarde la forme et la couleur.`}}
  case 'n1':case 'n2':{
   const hard=g.type==='n2'||g.lvl===1;
-  const k=hard&&r>=1?pick(KNAMES,r>=3?2:1):[];
+  const k=hard&&r>=1?pick(KNAMES,Math.min(KNAMES.length,r>=3?2:1)):[];
   const list=shuffle([NAME,...k,...pick(OTHERS,(r<2?3:4)-1-k.length)]);
-  return{mode:'single',ask:'Touche ton prénom',say:k.length?'Touche ton prénom. Attention, il y a d\'autres prénoms avec un K !':'Touche ton prénom !',
+  return{mode:'single',ask:'Touche ton prénom',say:k.length?`Touche ton prénom. Attention, il y a d'autres prénoms avec un ${lname(NAME[0])} !`:'Touche ton prénom !',
    body:`<div class="col">${list.map(w=>`<button class="nm" type="button" data-ok="${w===NAME?1:0}" data-name="${w.toLowerCase()}">${w}</button>`).join('')}</div>`,
-   right:'Bravo ! C\'est ton prénom, Krisleÿna !',wrong:el=>el.dataset.name[0]==='k'?`Ça commence par K, mais c'est ${el.dataset.name}. Regarde la lettre d'après.`:`Ça, c'est ${el.dataset.name}. Ton prénom commence par K.`}}
+   right:`Bravo ! C'est ton prénom, ${DISP} !`,wrong:el=>BASE(el.dataset.name[0].toUpperCase())===BASE(NAME[0])?`Ça commence par ${lname(NAME[0])}, mais c'est ${el.dataset.name}. Regarde la lettre d'après.`:`Ça, c'est ${el.dataset.name}. Ton prénom commence par ${lname(NAME[0])}.`}}
  case 'n3':case 'n4':{
   const pos=g.type==='n3'?0:1+Math.floor(Math.random()*(NL.length-1));
   const ans=NL[pos];
@@ -355,7 +364,7 @@ function makeRound(g,r){
    body:`<div class="slots">${NL.map((l,i)=>`<span class="slot ${i===pos?'':'full'}">${i===pos?'?':l}</span>`).join('')}</div><div class="nums">${opts.map(l=>tile(l,l===ans,ltr(l,'Fredoka','currentColor'),'',lname(l))).join('')}</div>`,
    right:`Oui ! C'est le ${lname(ans)} !`,wrong:el=>`Non, ça c'est un ${el.dataset.name}.`}}
  case 'n5':{
-  return{mode:'order',ask:'Remets ton prénom dans l\'ordre',say:r===0?'Remets les lettres de ton prénom dans l\'ordre. Commence par le K !':'Remets ton prénom dans l\'ordre !',ghost:r<3,
+  return{mode:'order',ask:'Remets ton prénom dans l\'ordre',say:r===0?'Remets les lettres de ton prénom dans l\'ordre. Commence par le '+lname(NAME[0])+' !':'Remets ton prénom dans l\'ordre !',ghost:r<3,
    body:`<div class="slots">${NL.map(l=>`<span class="slot ${r<3?'ghost':''}">${r<3?l:''}</span>`).join('')}</div><div class="wrow">${shuffle(NL.map((l,i)=>[l,i])).map(([l,i])=>`<button class="t" type="button" data-i="${i}" data-name="${lname(l)}">${ltr(l,'Fredoka')}</button>`).join('')}</div>`}}
 
  case 'mem':{
@@ -366,9 +375,11 @@ function makeRound(g,r){
     if(open.length===2){lock=true;const[a,b]=open;if(a.dataset.a===b.dataset.a){setTimeout(()=>{a.classList.add('found');b.classList.add('found');open=[];lock=false;found++;beep(true);react('hop');if(found===pairs)done(rnd(['Bravo ! Toutes les paires !','Super mémoire !']))},500)}
     else setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},1100)}})}}}
  case 'trace':{
-  const L=g.t,st=STROKES[L],pl=q=>q.map(p=>p.join(',')).join(' ');
+  const L=g.t,st=STROKES[L]||STROKES[BASE(L)],pl=q=>q.map(p=>p.join(',')).join(' ');
+  const dia=L==='Ÿ'?'':L.normalize('NFD').slice(1);
+  const mark=dia.includes('\u0301')?'<line x1="46" y1="9" x2="56" y2="3" class="mk"/>':dia.includes('\u0300')?'<line x1="44" y1="3" x2="54" y2="9" class="mk"/>':dia.includes('\u0302')?'<polyline points="40,10 50,3 60,10" class="mk"/>':dia.includes('\u0308')?'<circle cx="40" cy="8" r="4" class="dot2"/><circle cx="60" cy="8" r="4" class="dot2"/>':dia.includes('\u0327')?'<polyline points="50,86 56,92 46,97" class="mk"/>':'';
   const isD=/\d/.test(L);return{mode:'custom',ask:`Trace ${isD?'le chiffre':'la lettre'} ${tgt(L)}`,say:r===0?`Avec ton doigt, repasse sur ${isD?'le chiffre':'la lettre'} ${lname(L)}. Commence au point vert.`:`Encore une fois ! Trace le ${lname(L)}.`,
-   body:`<div class="tracebox"><svg id="tr" viewBox="0 0 100 100">${st.map(q=>`<polyline points="${pl(q)}" class="guide"/>`).join('')}${st.map(q=>`<polyline points="${pl(q)}" class="dash"/>`).join('')}${L==='Ÿ'?'<circle cx="38" cy="10" r="4" class="dot2"/><circle cx="62" cy="10" r="4" class="dot2"/>':''}${st.map((q,i)=>`<circle cx="${q[0][0]}" cy="${q[0][1]}" r="5" class="start"/><text x="${q[0][0]}" y="${q[0][1]+2.2}" class="num">${i+1}</text>`).join('')}<path id="ink" d=""/></svg></div><div style="text-align:center"><button class="pill go2" type="button" id="clr">Effacer</button></div>`,
+   body:`<div class="tracebox"><svg id="tr" viewBox="0 0 100 100">${st.map(q=>`<polyline points="${pl(q)}" class="guide"/>`).join('')}${st.map(q=>`<polyline points="${pl(q)}" class="dash"/>`).join('')}${L==='Ÿ'?'<circle cx="38" cy="10" r="4" class="dot2"/><circle cx="62" cy="10" r="4" class="dot2"/>':mark}${st.map((q,i)=>`<circle cx="${q[0][0]}" cy="${q[0][1]}" r="5" class="start"/><text x="${q[0][0]}" y="${q[0][1]+2.2}" class="num">${i+1}</text>`).join('')}<path id="ink" d=""/></svg></div><div style="text-align:center"><button class="pill go2" type="button" id="clr">Effacer</button></div>`,
    mount(z,done){const sv=z.querySelector('#tr'),ink=z.querySelector('#ink'),guides=[...sv.querySelectorAll('.guide')],S=st.map(samp);let cov=S.map(()=>new Set()),d='',draw=false,over=false;
     const at=e=>{const b=sv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100]};
     const mark=([x,y])=>{S.forEach((pts,k)=>pts.forEach((p,i)=>{if(Math.hypot(p[0]-x,p[1]-y)<7)cov[k].add(i)}))};
@@ -429,7 +440,7 @@ function makeRound(g,r){
 
  case 'mem2':{
   const pairs=g.lvl,t=g.t;let items;
-  if(t==='L')items=pick([...new Set(NL)],pairs).map(l=>[[l,`<b class="mf" style="color:${rnd(PAL)}">${l}</b>`,lname(l)],[l,`<b class="mf" style="color:${rnd(PAL)};font-family:'Lilita One',sans-serif">${l}</b>`,lname(l)]]);
+  if(t==='L')items=pick(NU,Math.min(pairs,NU.length)).map(l=>[[l,`<b class="mf" style="color:${rnd(PAL)}">${l}</b>`,lname(l)],[l,`<b class="mf" style="color:${rnd(PAL)};font-family:'Lilita One',sans-serif">${l}</b>`,lname(l)]]);
   else if(t==='N')items=pick([1,2,3,4,5,6],pairs).map(n=>[[n,`<b class="mf">${n}</b>`,String(n)],[n,dotsHtml(n,rnd(PAL)),String(n)]]);
   else if(t==='C')items=pick(COLORS.slice(0,8),pairs).map(([n,c])=>[[n,svg('rond',c),n],[n,svg(rnd(SHAPES)[0],c),n]]);
   else items=pick(SHAPES.map(x=>x[0]),pairs).map(n=>[[n,svg(n,rnd(PAL)),n],[n,svg(n,rnd(PAL)),n]]);
@@ -442,9 +453,9 @@ function makeRound(g,r){
     else setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},1100)}})}}}
  case 'ndrag':{
   const ghost=g.lvl===0||r===0;
-  return{mode:'custom',ask:'Range ton prénom',say:r===0?'Fais glisser les lettres pour écrire ton prénom. Commence par le K !':'Encore ! Écris ton prénom.',
+  return{mode:'custom',ask:'Range ton prénom',say:r===0?'Fais glisser les lettres pour écrire ton prénom. Commence par le '+lname(NAME[0])+' !':'Encore ! Écris ton prénom.',
    body:`<div class="slots">${NL.map((l,i)=>`<span class="slot dt ${ghost?'ghost':''}" data-i="${i}">${ghost?l:''}</span>`).join('')}</div><div class="wrow">${shuffle(NL.map((l,i)=>[l,i])).map(([l,i])=>`<div class="t dg" data-l="${l}" data-i="${i}">${ltr(l,'Fredoka')}</div>`).join('')}</div>`,
-   mount(z,done){let left=NL.length;dragify(z,(pc,tg)=>{if(!tg.classList.contains('slot')||tg.classList.contains('full'))return false;return tg.dataset.i===pc.dataset.i?true:`Non, ici il faut le ${lname(NL[+tg.dataset.i])}.`},(pc,tg)=>{tg.textContent=pc.dataset.l;tg.className='slot dt full';pc.style.visibility='hidden';say(lname(pc.dataset.l));if(--left===0)done('Bravo ! Tu as écrit ton prénom : Krisleÿna !')})}}}
+   mount(z,done){let left=NL.length;dragify(z,(pc,tg)=>{if(!tg.classList.contains('slot')||tg.classList.contains('full'))return false;return NL[+tg.dataset.i]===pc.dataset.l?true:`Non, ici il faut le ${lname(NL[+tg.dataset.i])}.`},(pc,tg)=>{tg.textContent=pc.dataset.l;tg.className='slot dt full';pc.style.visibility='hidden';say(lname(pc.dataset.l));if(--left===0)done(`Bravo ! Tu as écrit ton prénom : ${DISP} !`)})}}}
  case 'sort':{
   const nb=g.lvl,isC=g.t==='C';
   const keys=isC?pick(COLORS.slice(0,7),nb):pick(SHAPES,nb).map(x=>[x[0],x[0]]);
@@ -482,9 +493,9 @@ function makeRound(g,r){
    body:`<div class="dots" style="min-height:0">${big}</div><div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${isL?lname(o):o}"><span class="sil" style="${isL&&g.lvl>0?`transform:rotate(${rnd([0,0,90,180])}deg)`:''}">${sh(o)}</span></button>`).join('')}</div>`,
    right:'Oui, c\'est la bonne ombre !',wrong:el=>`Non, ça c'est l'ombre ${isL?'du '+el.dataset.name:'d\'un '+el.dataset.name}. Regarde bien.`}}
  case 'n6':{
-  const mine=pick(NL,3),others=AZ.filter(x=>!NL.includes(x)&&x!=='Y');
+  const mine=pick(NU,Math.min(3,NU.length)),others=AZ.filter(x=>!NL.includes(x)&&!NL.map(BASE).includes(x)&&x!=='Y');
   const cells=shuffle([...mine,...pick(others,r<2?3:6)]);
-  return{mode:'multi',need:3,ask:'Trouve 3 lettres de ton prénom',say:'Regarde ton prénom. Trouve les 3 lettres qui sont dans ton prénom !',
+  return{mode:'multi',need:mine.length,ask:`Trouve ${mine.length} lettres de ton prénom`,say:`Regarde ton prénom. Trouve les ${mine.length} lettres qui sont dans ton prénom !`,
    body:`<div class="slots">${NL.map(l=>`<span class="slot full">${l}</span>`).join('')}</div><div class="grid">${cells.map(l=>tile(l,mine.includes(l),ltr(l,'Fredoka'),'',lname(l))).join('')}</div>`,
    wrong:el=>`Le ${el.dataset.name} n'est pas dans ton prénom.`}}
  }
@@ -498,9 +509,9 @@ const doneIn=w=>G.filter(g=>g.w===w&&prog[g.id]).length;
 
 function home(){
  clearTimeout(timer);
- app.innerHTML=`${top()}<h1>Les jeux de <span>K</span>risleÿna</h1><p class="sub">${G.length} jeux pour apprendre en s'amusant</p><div class="zoo">${ANI_LIST.map((a,i)=>`<span style="animation-delay:${i*.25}s">${ani(a,64)}</span>`).join('')}</div>
+ app.innerHTML=`${top()}<h1>Les jeux ${DE}<span>${DISP[0]}</span>${DISP.slice(1)}</h1><p class="sub">${G.length} jeux pour apprendre en s'amusant</p><div class="zoo">${ANI_LIST.map((a,i)=>`<span style="animation-delay:${i*.25}s">${ani(a,64)}</span>`).join('')}</div>
  <div class="worlds">${WORLDS.map(w=>{const n=G.filter(g=>g.w===w.id).length,d=doneIn(w.id);return`<button class="wd" type="button" data-nav="w:${w.id}" style="background:${w.color}"><span class="ic">${ani(w.ani,70)}<em>${w.icon}</em></span><span><b>${w.name}</b><span class="bar"><i style="width:${d/n*100}%"></i></span><small>${d} / ${n} jeux réussis</small></span></button>`}).join('')}</div>
- <div style="text-align:center;margin-top:28px"><button class="pill" type="button" data-act="reset" style="font-size:15px;opacity:.75">Remettre à zéro (parents)</button></div>`;
+ <div style="text-align:center;margin-top:28px"><button class="pill" type="button" data-act="reset" style="font-size:15px;opacity:.75">Remettre à zéro (parents)</button> <button class="pill" type="button" data-act="name" style="font-size:15px;opacity:.75;margin-top:8px">Prénom (parents)</button></div>`;
 }
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const resting=id=>prog[id]===today();
@@ -510,7 +521,8 @@ function world(id){
  app.innerHTML=`${top('home')}<h1 style="color:${w.color};display:flex;align-items:center;gap:12px">${ani(w.ani,64)}${w.name}</h1><p class="sub">${doneIn(id)} / ${list.length} jeux réussis</p>
  <div class="games">${list.map((g,i)=>`<button class="gm ${prog[g.id]?'done':''} ${resting(g.id)?'rest':''} ${g===next?'next':''}" type="button" data-play="${g.id}" aria-label="Jeu ${i+1} : ${LBL[g.type]}${resting(g.id)?', il se repose jusqu\'à demain':''}"><span class="n">${i+1}</span>${resting(g.id)?'<span class="zz">Demain</span>':''}<span class="s" style="color:${w.color}">${g.sym}</span><span class="l">${LBL[g.type]}</span></button>`).join('')}</div>`;
 }
-let resetAns=0;
+let resetAns=0,afterCheck='reset';
+function namePanel(){win.innerHTML=`<h2 style="font-size:32px">Prénom de l'enfant</h2><input id="pn" type="text" value="${DISP.replace(/"/g,'')}" maxlength="20" autocomplete="off" style="font:700 26px Fredoka,sans-serif;padding:12px 16px;border-radius:16px;border:3px solid var(--ink);width:min(100%,320px);text-align:center"><p class="sub" style="margin:0;font-size:15px">Les jeux « Mon prénom » s'adapteront à ce prénom.</p><button class="go" type="button" data-act="savename">Enregistrer</button><button class="pill go2" type="button" data-nav="home">Annuler</button>`;win.hidden=false}
 function resetPanel(step){
  const a=2+Math.floor(Math.random()*5),b=3+Math.floor(Math.random()*5);resetAns=a+b;
  const opts=[resetAns-1,resetAns,resetAns+2].sort(()=>Math.random()-.5);
@@ -534,7 +546,7 @@ function finish(){
  prog[cur.id]=today();save();
  const list=G.filter(g=>g.w===cur.w),nx=list.find(g=>!prog[g.id])||list.find(g=>!resting(g.id));
  win.innerHTML=`<h2>Bravo&nbsp;!</h2><div class="winani">${ani(rnd(ANI_LIST),170)}</div><p class="sub" style="margin:0">Jeu réussi</p>${nx?`<button class="go" type="button" data-play="${nx.id}">Jeu suivant</button>`:''}<button class="pill go2" type="button" data-nav="w:${cur.w}">Tous les jeux</button>`;
- win.hidden=false;confetti();say(rnd(['Bravo Krisleÿna !','Super, tu as gagné !','Génial, tu es une championne !']));
+ win.hidden=false;confetti();say(rnd([`Bravo ${DISP} !`,'Super, tu as gagné !','Génial, tu es une championne !']));
 }
 function confetti(){for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=PAL[i%PAL.length];d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
 const praise=()=>rnd(['Bravo !','Super !','Génial !','Bien joué !']);
@@ -545,16 +557,18 @@ document.addEventListener('click',e=>{
  const n=e.target.closest('[data-nav]');
  if(n){win.hidden=true;try{speechSynthesis.cancel()}catch(x){}const v=n.dataset.nav;v==='home'?home():world(v.slice(2));scrollTo(0,0);return}
  const p=e.target.closest('[data-play]');if(p){if(resting(p.dataset.play)&&p.classList.contains('gm')){p.classList.remove('no');void p.offsetWidth;p.classList.add('no');beep(false);say(rnd(['Ce jeu fait dodo jusqu\'à demain. Choisis un autre jeu !','Tu as déjà gagné ce jeu aujourd\'hui. Essaie un nouveau jeu !']));return}play(p.dataset.play);scrollTo(0,0);return}
- if(e.target.closest('[data-act="reset"]')){resetPanel(1);return}
- const rq=e.target.closest('[data-reset-q]');if(rq){rq.dataset.resetQ==='1'?resetPanel(2):(win.hidden=true,home());return}
+ if(e.target.closest('[data-act="reset"]')){afterCheck='reset';resetPanel(1);return}
+ if(e.target.closest('[data-act="name"]')){afterCheck='name';resetPanel(1);return}
+ if(e.target.closest('[data-act="savename"]')){const v=(document.getElementById('pn').value||'').trim();const letters=v.toUpperCase().replace(/[^A-ZÀ-ÖØ-ÞŸŒÆ]/g,'');if(letters.length<2){say('Il faut au moins deux lettres.');return}const nice=v.charAt(0).toUpperCase()+v.slice(1).toLowerCase();try{localStorage.setItem('jeux-prenom',nice)}catch(x){}location.reload();return}
+ const rq=e.target.closest('[data-reset-q]');if(rq){rq.dataset.resetQ==='1'?(afterCheck==='name'?namePanel():resetPanel(2)):(win.hidden=true,home());return}
  const rw=e.target.closest('[data-reset-w]');if(rw){const w=rw.dataset.resetW;for(const g of G)if(w==='all'||g.w===w)delete prog[g.id];save();win.hidden=true;home();return}
- const vb=e.target.closest('[data-act="voice"]');if(vb){if(voices.length){voice=voices[(voices.indexOf(voice)+1)%voices.length];try{localStorage.setItem('jeux-voix',voice.voiceURI)}catch(x){}}vb.textContent=vlabel();say('Bonjour Krisleÿna ! On va bien s\'amuser !');return}
+ const vb=e.target.closest('[data-act="voice"]');if(vb){if(voices.length){voice=voices[(voices.indexOf(voice)+1)%voices.length];try{localStorage.setItem('jeux-voix',voice.voiceURI)}catch(x){}}vb.textContent=vlabel();say(`Bonjour ${DISP} ! On va bien s'amuser !`);return}
  const a=e.target.closest('[data-act="mute"]');if(a){sound=!sound;a.textContent='Son : '+(sound?'oui':'non');if(!sound)try{speechSynthesis.cancel()}catch(e){}return}
  if(!spec||busy||!win.hidden)return;
  if(spec.mode==='custom')return;
  const b=e.target.closest('#zone button');if(!b||b.classList.contains('found'))return;
  if(spec.mode==='order'){
-  if(+b.dataset.i===ord){b.classList.add('found');b.style.visibility='hidden';const sl=document.querySelectorAll('.slot')[ord];sl.textContent=NL[ord];sl.className='slot full';ord++;beep(true);
+  if(NL[+b.dataset.i]===NL[ord]){b.classList.add('found');b.style.visibility='hidden';const sl=document.querySelectorAll('.slot')[ord];sl.textContent=NL[ord];sl.className='slot full';ord++;beep(true);
    if(ord>=NL.length)gain('Bravo ! Ton prénom est bien rangé !');else say(lname(NL[ord-1]))}
   else{shake(b);say(`Non, ça c'est un ${b.dataset.name}. Cherche le ${lname(NL[ord])}.`)}
   return}
