@@ -135,6 +135,10 @@ h1 span{color:var(--k)}
 .gm.rest{opacity:.45;filter:grayscale(.7)}.gm .zz{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}.gm.rest .l{visibility:hidden}
 .yn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:110px}.ynic{width:54px;height:54px}.ynl{font:700 44px/1 Fredoka,sans-serif}.ynl s{text-decoration-thickness:6px;text-decoration-color:#fff}
 .nope{background:#D62839!important}
+.garl{display:flex;justify-content:space-between;padding:0 6px;margin:-4px 0 4px;border-top:3px solid #2E8B57;border-radius:0 0 50% 50%/0 0 14px 14px;height:22px}
+.garl i{width:12px;height:16px;border-radius:50% 50% 45% 45%;margin-top:4px;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.snow{position:fixed;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85;pointer-events:none;z-index:1;animation:fall linear forwards}
 #win{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:20px;background:var(--bg);text-align:center;padding:24px;z-index:5}
 #win h2{margin:0;font-size:46px;line-height:1.05}
 .big{font-size:min(40vw,170px);line-height:1;font-weight:700;color:var(--k)}
@@ -200,13 +204,27 @@ const PLACES={
 };
 
 
-const ART={...ANIMALS,...FRUITS,...PLACES};
-const ANAME={colibri:'le colibri',iguane:"l'iguane",tortue:'la tortue',crabe:'le crabe',mangouste:'la mangouste',perroquet:'le perroquet',mangue:'la mangue',banane:'la banane',ananas:"l'ananas",coco:'la noix de coco',papaye:'la papaye',carambole:'la carambole',plage:'la plage',volcan:'le volcan',cascade:'la cascade',ile:"l'île",foret:'la forêt'};
+const NOEL={
+ sapin:`<rect x="44" y="80" width="12" height="14" fill="#8B5A2B"/><polygon points="50,8 78,44 64,44 86,72 14,72 36,44 22,44" fill="#2E8B57"/><circle cx="40" cy="52" r="4" fill="#E63946"/><circle cx="62" cy="58" r="4" fill="#FFD60A"/><circle cx="50" cy="38" r="4" fill="#1E6FD9"/><circle cx="30" cy="66" r="4" fill="#FFD60A"/><circle cx="70" cy="68" r="4" fill="#E63946"/><polygon points="50,0 53,7 60,7 54,11 56,18 50,14 44,18 46,11 40,7 47,7" fill="#FFD60A"/>`,
+ cadeau:`<rect x="16" y="40" width="68" height="48" rx="4" fill="#E63946"/><rect x="12" y="30" width="76" height="14" rx="3" fill="#C1121F"/><rect x="45" y="30" width="10" height="58" fill="#FFD60A"/><path d="M50 30 C36 14 24 22 34 30Z M50 30 C64 14 76 22 66 30Z" fill="#FFD60A"/>`,
+ etoile:`<polygon points="50,6 61,36 94,38 68,58 77,90 50,72 23,90 32,58 6,38 39,36" fill="#FFD60A"/><polygon points="50,20 57,40 78,41 62,54 67,74 50,62 33,74 38,54 22,41 43,40" fill="#FFE97A"/>`,
+ boule:`<rect x="44" y="8" width="12" height="10" rx="2" fill="#B0B7C3"/><path d="M50 8 q0 -6 6 -6" stroke="#B0B7C3" stroke-width="3" fill="none"/><circle cx="50" cy="56" r="36" fill="#1E6FD9"/><path d="M16 50 C34 60 66 40 84 50" stroke="#FFD60A" stroke-width="6" fill="none"/><circle cx="38" cy="42" r="7" fill="#fff" opacity=".5"/>`,
+ cloche:`<path d="M50 10 C28 10 26 34 24 52 C22 66 14 70 14 76 H86 C86 70 78 66 76 52 C74 34 72 10 50 10Z" fill="#FFC300"/><circle cx="50" cy="84" r="8" fill="#E8A000"/><path d="M20 76 H80" stroke="#E63946" stroke-width="5"/><circle cx="50" cy="8" r="5" fill="#E63946"/>`,
+ chaussette:`<path d="M30 8 H62 V56 C62 56 82 58 84 74 C86 90 66 94 52 88 L36 80 C28 76 30 70 30 62Z" fill="#E63946"/><rect x="26" y="6" width="40" height="16" rx="4" fill="#fff"/><path d="M62 70 C70 72 76 76 78 82" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ bougie:`<rect x="36" y="34" width="28" height="56" rx="4" fill="#E63946"/><path d="M36 50 H64 M36 66 H64" stroke="#fff" stroke-width="4"/><path d="M50 30 C40 20 46 10 50 4 C54 10 60 20 50 30Z" fill="#FFA41B"/><path d="M50 28 C46 22 48 16 50 12 C52 16 54 22 50 28Z" fill="#FFD60A"/>`,
+ sucre:`<path d="M58 90 V34 C58 14 30 14 30 32" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M58 90 V34 C58 14 30 14 30 32" stroke="#E63946" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="7 7"/>`
+};
+
+const XMAS=(()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)})();
+const ART={...ANIMALS,...FRUITS,...PLACES,...NOEL};
+const ANAME={colibri:'le colibri',iguane:"l'iguane",tortue:'la tortue',crabe:'le crabe',mangouste:'la mangouste',perroquet:'le perroquet',mangue:'la mangue',banane:'la banane',ananas:"l'ananas",coco:'la noix de coco',papaye:'la papaye',carambole:'la carambole',plage:'la plage',volcan:'le volcan',cascade:'la cascade',ile:"l'île",foret:'la forêt',sapin:'le sapin',cadeau:'le cadeau',etoile:"l'étoile",boule:'la boule',cloche:'la cloche',chaussette:'la chaussette',bougie:'la bougie',sucre:"le sucre d'orge"};
 const bare=k=>ANAME[k].replace(/^(le |la |l')/,'');
-const plur=k=>({ananas:'ananas',coco:'noix de coco'})[k]||bare(k)+'s';
-const ani=(n,size)=>`<svg class="ani" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${ART[n]}</svg>`;
-const ANI_LIST=Object.keys(ANIMALS),FRUIT_LIST=Object.keys(FRUITS),PLACE_LIST=Object.keys(PLACES);
-const groupOf=k=>ANIMALS[k]?ANI_LIST:FRUITS[k]?FRUIT_LIST:PLACE_LIST;
+const plur=k=>({ananas:'ananas',coco:'noix de coco',cadeau:'cadeaux',sucre:"sucres d'orge"})[k]||bare(k)+'s';
+const HATPOS={colibri:[66,31,.8],iguane:[77,43,.8],tortue:[80,31,.8],crabe:[50,40,1],mangouste:[72,40,.8],perroquet:[50,17,1]};
+const hat=n=>{const h=HATPOS[n];if(!XMAS||!h)return'';const[x,y,k]=h;return`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0 C-10 -16 4 -22 16 -14 L20 -6 C10 -12 2 -8 4 0Z" fill="#E63946"/><rect x="-16" y="-2" width="24" height="7" rx="3.5" fill="#fff"/><circle cx="19" cy="-7" r="4.5" fill="#fff"/></g>`};
+const ani=(n,size)=>`<svg class="ani" viewBox="0 -12 100 112" width="${size}" height="${size}" aria-hidden="true">${ART[n]}${hat(n)}</svg>`;
+const ANI_LIST=Object.keys(ANIMALS),FRUIT_LIST=Object.keys(FRUITS),PLACE_LIST=Object.keys(PLACES),XMAS_LIST=Object.keys(NOEL);
+const groupOf=k=>ANIMALS[k]?ANI_LIST:FRUITS[k]?FRUIT_LIST:NOEL[k]?XMAS_LIST:PLACE_LIST;
 
 
 /* ---------- les 150 jeux ---------- */
@@ -216,6 +234,7 @@ const WORLDS=[
  {id:'c',name:'Les chiffres',icon:'3',color:'#0F8A6A',ani:'crabe'},
  {id:'f',name:'Couleurs et formes',icon:'●',color:'#7B3FC4',ani:'colibri'},
  {id:'e',name:"Jeux d'éveil",icon:'★',color:'#B4471B',ani:'iguane'}];
+if(XMAS)WORLDS.unshift({id:'x',name:'Noël',icon:'★',color:'#1F7A4D',ani:'sapin'});
 const LBL={find1:'Trouve',find2:'Les pièges',orient:"À l'endroit",word:'Dans les mots',flash:'Éclair',afind:'Trouve',nfind:'Trouve',count:'Compte',plus:'Le plus',color:'Couleur',shape:'Forme',combo:'Forme et couleur',n1:'Mon prénom',n2:'Mon prénom, pièges',n3:'1re lettre',n4:'Lettre perdue',n5:'Dans l\'ordre',n6:'Mes lettres',mem2:'Mémoire',pick:'Trouve',cnt:'Compte',ndrag:'Range ton prénom',sort:'Range',count:'Compte',coloc:'Colorie',ombre2:'Les ombres',mem:'Mémoire',trace:'Trace la lettre',puz:'Puzzle',suite:'La suite',ombre:'Les ombres',colo:'Coloriage'};
 const G=[];
 const add=(w,type,t,sym,lvl=0)=>G.push({id:`${w}-${type}-${t}-${lvl}`,w,type,t,sym:sym??t,lvl});
@@ -262,6 +281,10 @@ const tok=(k,v)=>`<span class="tk">${k==='c'?`<b style="display:block;width:84%;
  E[7].push(['sort','K',`<span style="display:flex;justify-content:center">${ani('perroquet',30)}${ani('ananas',30)}</span>`,2,2],['sort','K',`<span style="display:flex;justify-content:center">${ani('crabe',26)}${ani('mangue',26)}${ani('ile',26)}</span>`,3,2]);
  for(let l=0;l<2;l++)E[4].push(['ombre','F',`<span style="display:block;width:46px;height:46px;filter:brightness(0)">${ani(['banane','ananas'][l],46)}</span>`,l,5]);
  for(const a of ['mangue','ananas','papaye'])E[5].push(['colo',a,`<span style="display:block;width:46px;height:46px;opacity:.55">${ani(a,46)}</span>`,0,1]);
+ if(XMAS){const X=(ty,t,sym,l,r)=>{add('x',ty,t,sym,l);G[G.length-1].r=r};const ic=(a,z=46)=>`<span style="display:block;width:${z}px;height:${z}px;margin:auto">${ani(a,z)}</span>`;
+  X('pick','X',ic('sapin'),0,5);X('cnt','X',ic('cadeau',40)+'<small style="display:block;font-size:13px">1-3</small>',0,3);X('puz','sapin',ic('sapin'),2,2);X('mem2','X',ic('etoile',40)+'<small style="display:block;font-size:13px">4 cartes</small>',2,2);X('colo','sapin',ic('sapin'),0,1);
+  X('pick','X',ic('cloche'),1,5);X('cnt','X',ic('cadeau',40)+'<small style="display:block;font-size:13px">2-5</small>',1,3);X('puz','cadeau',ic('cadeau'),2,2);X('mem2','X',ic('boule',40)+'<small style="display:block;font-size:13px">6 cartes</small>',3,2);X('colo','cadeau',ic('cadeau'),0,1);
+  X('cnt','X',ic('etoile',40)+'<small style="display:block;font-size:13px">3-6</small>',2,3);X('mem2','X',ic('chaussette',40)+'<small style="display:block;font-size:13px">8 cartes</small>',4,2);X('colo','chaussette',ic('chaussette'),0,1);X('puz','sapin',ic('sapin'),3,1);}
  let k=0,left=true;while(left){left=false;for(const q of E){if(q[k]){left=true;const[ty,t,sym,l,r]=q[k];add('e',ty,t,sym,l);G[G.length-1].r=r}}k++}}
 
 /* ---------- outils ---------- */
@@ -476,10 +499,10 @@ function makeRound(g,r){
   if(t==='L')items=pick(NU,Math.min(pairs,NU.length)).map(l=>[[l,`<b class="mf" style="color:${rnd(PAL)}">${l}</b>`,lname(l)],[l,`<b class="mf" style="color:${rnd(PAL)};font-family:'Lilita One',sans-serif">${l}</b>`,lname(l)]]);
   else if(t==='N')items=pick([1,2,3,4,5,6],pairs).map(n=>[[n,`<b class="mf">${n}</b>`,String(n)],[n,dotsHtml(n,rnd(PAL)),String(n)]]);
   else if(t==='C')items=pick(COLORS.slice(0,8),pairs).map(([n,c])=>[[n,svg('rond',c),n],[n,svg(rnd(SHAPES)[0],c),n]]);
-  else if(t==='F'||t==='P')items=pick(t==='F'?FRUIT_LIST:PLACE_LIST,pairs).map(k=>[[k,`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`,ANAME[k]],[k,`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`,ANAME[k]]]);
+  else if(t==='F'||t==='P'||t==='X')items=pick(t==='F'?FRUIT_LIST:t==='X'?XMAS_LIST:PLACE_LIST,pairs).map(k=>[[k,`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`,ANAME[k]],[k,`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>`,ANAME[k]]]);
   else items=pick(SHAPES.map(x=>x[0]),pairs).map(n=>[[n,svg(n,rnd(PAL)),n],[n,svg(n,rnd(PAL)),n]]);
   const list=shuffle(items.flat());
-  const what={L:'les lettres pareilles',N:'le chiffre et ses ronds',C:'les couleurs pareilles',S:'les formes pareilles',F:'les fruits pareils',P:'les lieux pareils'}[t];
+  const what={L:'les lettres pareilles',N:'le chiffre et ses ronds',C:'les couleurs pareilles',S:'les formes pareilles',F:'les fruits pareils',P:'les lieux pareils',X:'les images de Noël pareilles'}[t];
   return{mode:'custom',ask:'Trouve les paires',say:r===0?`Retourne les cartes et trouve ${what} !`:'Encore une partie !',
    body:`<div class="grid" style="--c:${pairs<=2?2:pairs===3?3:4}">${list.map(([k,h,n])=>`<button class="t card" type="button" data-a="${k}" data-n="${n}"><span class="back">?</span><span class="face fc">${h}</span></button>`).join('')}</div>`,
    mount(z,done){let open=[],found=0,lock=false;z.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('up'))return;c.classList.add('up');say(c.dataset.n);open.push(c);
@@ -500,7 +523,7 @@ function makeRound(g,r){
    body:`<div class="bins" style="--b:${nb}">${keys.map(k=>`<div class="bin dt" data-k="${k[0]}"><span class="lab">${isK?`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[{'les animaux':'perroquet','les fruits':'ananas','les lieux':'plage'}[k[0]]]}</svg>`:isC?svg('rond',k[1]):svg(k[0],'#9097AA')}</span><span class="nm2">${k[0]}</span><span class="in"></span></div>`).join('')}</div><div class="wrow">${items.map(k=>`<div class="t dg" data-k="${k[0]}">${draw(k)}</div>`).join('')}</div>`,
    mount(z,done){let left=items.length;dragify(z,(pc,tg)=>{if(!tg.classList.contains('bin'))return false;return tg.dataset.k===pc.dataset.k?true:(isK?`Non, ça va avec ${pc.dataset.k}.`:`Non, ça c'est ${pc.dataset.k}. Cherche le panier ${pc.dataset.k}.`)},(pc,tg)=>{tg.querySelector('.in').appendChild(pc);if(!isK)say(pc.dataset.k);if(--left===0)done('Bravo ! Tout est bien rangé !')})}}}
  case 'cnt':{
-  const [lo,hi]=[[1,3],[2,5],[3,6],[4,8],[5,10]][g.lvl],N=lo+Math.floor(Math.random()*(hi-lo+1)),a=rnd(g.t==='F'?FRUIT_LIST:ANI_LIST);
+  const [lo,hi]=[[1,3],[2,5],[3,6],[4,8],[5,10]][g.lvl],N=lo+Math.floor(Math.random()*(hi-lo+1)),a=rnd(g.t==='F'?FRUIT_LIST:g.t==='X'?['cadeau','etoile','boule','cloche','sucre']:ANI_LIST);
   return{mode:'custom',ask:`Mets ${N} dans le panier`,say:`Mets ${N} ${N>1?plur(a):bare(a)} dans le panier !`,
    body:`<div class="bin dt big1" data-k="x"><span class="bignum">${N}</span><span class="in"></span></div><div class="wrow">${Array.from({length:Math.max(N+3,6)},()=>`<div class="t dg sm"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[a]}</svg></div>`).join('')}</div>`,
    mount(z,done){let c=0;dragify(z,(pc,tg)=>c<N&&tg.classList.contains('bin'),(pc,tg)=>{tg.querySelector('.in').appendChild(pc);c++;say(String(c));if(c===N){z.querySelectorAll('.dg:not(.placed)').forEach(x=>x.style.opacity=.3);setTimeout(()=>done(`Bravo ! Il y en a ${N} !`),600)}})}}}
@@ -528,7 +551,7 @@ function makeRound(g,r){
    body:`<div class="dots" style="min-height:0">${big}</div><div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${isL?lname(o):o}"><span class="sil" style="${isL&&g.lvl>0?`transform:rotate(${rnd([0,0,90,180])}deg)`:''}">${sh(o)}</span></button>`).join('')}</div>`,
    right:'Oui, c\'est la bonne ombre !',wrong:el=>`Non, ça c'est l'ombre ${isL?'du '+el.dataset.name:'d\'un '+el.dataset.name}. Regarde bien.`}}
  case 'pick':{
-  const GL={A:ANI_LIST,F:FRUIT_LIST,P:PLACE_LIST}[g.t],n=g.lvl?4:3,a=rnd(GL),opts=shuffle([a,...pick(GL.filter(x=>x!==a),n-1)]);
+  const GL={A:ANI_LIST,F:FRUIT_LIST,P:PLACE_LIST,X:XMAS_LIST}[g.t],n=g.lvl?4:3,a=rnd(GL),opts=shuffle([a,...pick(GL.filter(x=>x!==a),n-1)]);
   return{mode:'single',ask:`Trouve ${ANAME[a]}`,say:`Trouve ${ANAME[a]} !`,
    body:`<div class="nums" style="grid-template-columns:repeat(${n===4?2:3},1fr)">${opts.map(o=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${o===a?1:0}" data-name="${ANAME[o]}"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:86%;height:86%">${ART[o]}</svg></button>`).join('')}</div>`,
    right:`Bravo ! C'est ${ANAME[a]} !`,wrong:el=>`Non, ça c'est ${el.dataset.name}. Cherche ${ANAME[a]}.`}}
@@ -547,9 +570,10 @@ let cur=null,round=0,stars=0,spec=null,left=0,busy=false,ord=0,timer=0;
 const top=(back)=>`<div class="top">${back?`<button class="pill" type="button" data-nav="${back}">‹ Retour</button>`:`<button class="pill" type="button" data-act="voice">${vlabel()}</button>`}<button class="pill" type="button" data-act="mute">Son : ${sound?'oui':'non'}</button></div>`;
 const doneIn=w=>G.filter(g=>g.w===w&&prog[g.id]).length;
 
-function home(){
+function snow(){if(!XMAS)return;for(let i=0;i<24;i++){const d=document.createElement('div');d.className='snow';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(5+Math.random()*5)+'s';d.style.animationDelay=Math.random()*4+'s';d.style.opacity=.4+Math.random()*.5;document.body.appendChild(d);setTimeout(()=>d.remove(),15000)}}
+function home(){setTimeout(snow,50);
  clearTimeout(timer);
- app.innerHTML=`${top()}<h1>Les jeux ${DE}<span>${DISP[0]}</span>${DISP.slice(1)}</h1><p class="sub">${G.length} jeux pour apprendre en s'amusant</p><div class="zoo">${ANI_LIST.map((a,i)=>`<span style="animation-delay:${i*.25}s">${ani(a,64)}</span>`).join('')}</div>
+ app.innerHTML=`${XMAS?'<div class="garl" aria-hidden="true">'+Array.from({length:14},(_,i)=>`<i style="background:${['#E63946','#FFD60A','#2DB84D','#1E6FD9'][i%4]};animation-delay:${i*.15}s"></i>`).join('')+'</div>':''}${top()}<h1>Les jeux ${DE}<span>${DISP[0]}</span>${DISP.slice(1)}</h1><p class="sub">${XMAS?`Joyeux Noël, ${DISP} ! `:''}${G.length} jeux pour apprendre en s'amusant</p><div class="zoo">${ANI_LIST.map((a,i)=>`<span style="animation-delay:${i*.25}s">${ani(a,64)}</span>`).join('')}</div>
  <div class="worlds">${WORLDS.map(w=>{const n=G.filter(g=>g.w===w.id).length,d=doneIn(w.id);return`<button class="wd" type="button" data-nav="w:${w.id}" style="background:${w.color}"><span class="ic">${ani(w.ani,70)}<em>${w.icon}</em></span><span><b>${w.name}</b><span class="bar"><i style="width:${d/n*100}%"></i></span><small>${d} / ${n} jeux réussis</small></span></button>`}).join('')}</div>
  <div style="text-align:center;margin-top:28px"><button class="pill" type="button" data-act="reset" style="font-size:15px;opacity:.75">Remettre à zéro (parents)</button> <button class="pill" type="button" data-act="name" style="font-size:15px;opacity:.75;margin-top:8px">Prénom (parents)</button></div>`;
 }
@@ -586,7 +610,7 @@ function finish(){
  prog[cur.id]=today();save();
  const list=G.filter(g=>g.w===cur.w),nx=list.find(g=>!prog[g.id])||list.find(g=>!resting(g.id));
  win.innerHTML=`<h2>Bravo&nbsp;!</h2><div class="winani">${ani(rnd(ANI_LIST),170)}</div><p class="sub" style="margin:0">Jeu réussi</p>${nx?`<button class="go" type="button" data-play="${nx.id}">Jeu suivant</button>`:''}<button class="pill go2" type="button" data-nav="w:${cur.w}">Tous les jeux</button>`;
- win.hidden=false;confetti();say(rnd([`Bravo ${DISP} !`,'Super, tu as gagné !','Génial, tu es une championne !']));
+ win.hidden=false;confetti();say(rnd([...(XMAS?[`Bravo ${DISP} ! Joyeux Noël !`]:[]),`Bravo ${DISP} !`,'Super, tu as gagné !','Génial, tu es une championne !']));
 }
 function confetti(){for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=PAL[i%PAL.length];d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
 const praise=()=>rnd(['Bravo !','Super !','Génial !','Bien joué !']);
