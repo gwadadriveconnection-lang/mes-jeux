@@ -221,7 +221,7 @@ const ANAME={colibri:'le colibri',iguane:"l'iguane",tortue:'la tortue',crabe:'le
 const bare=k=>ANAME[k].replace(/^(le |la |l')/,'');
 const plur=k=>({ananas:'ananas',coco:'noix de coco',cadeau:'cadeaux',sucre:"sucres d'orge"})[k]||bare(k)+'s';
 const HATPOS={colibri:[66,31,.8],iguane:[77,43,.8],tortue:[80,31,.8],crabe:[50,40,1],mangouste:[72,40,.8],perroquet:[50,17,1]};
-const hat=n=>{const h=HATPOS[n];if(!XMAS||!h)return'';const[x,y,k]=h;return`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0 C-10 -16 4 -22 16 -14 L20 -6 C10 -12 2 -8 4 0Z" fill="#E63946"/><rect x="-16" y="-2" width="24" height="7" rx="3.5" fill="#fff"/><circle cx="19" cy="-7" r="4.5" fill="#fff"/></g>`};
+const hat=n=>{const h=HATPOS[n];if(true||!h)return'';const[x,y,k]=h;return`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0 C-10 -16 4 -22 16 -14 L20 -6 C10 -12 2 -8 4 0Z" fill="#E63946"/><rect x="-16" y="-2" width="24" height="7" rx="3.5" fill="#fff"/><circle cx="19" cy="-7" r="4.5" fill="#fff"/></g>`};
 const ani=(n,size)=>`<svg class="ani" viewBox="0 -12 100 112" width="${size}" height="${size}" aria-hidden="true">${ART[n]}${hat(n)}</svg>`;
 const ANI_LIST=Object.keys(ANIMALS),FRUIT_LIST=Object.keys(FRUITS),PLACE_LIST=Object.keys(PLACES),XMAS_LIST=Object.keys(NOEL);
 const groupOf=k=>ANIMALS[k]?ANI_LIST:FRUITS[k]?FRUIT_LIST:NOEL[k]?XMAS_LIST:PLACE_LIST;
@@ -570,10 +570,10 @@ let cur=null,round=0,stars=0,spec=null,left=0,busy=false,ord=0,timer=0;
 const top=(back)=>`<div class="top">${back?`<button class="pill" type="button" data-nav="${back}">‹ Retour</button>`:`<button class="pill" type="button" data-act="voice">${vlabel()}</button>`}<button class="pill" type="button" data-act="mute">Son : ${sound?'oui':'non'}</button></div>`;
 const doneIn=w=>G.filter(g=>g.w===w&&prog[g.id]).length;
 
-function snow(){if(!XMAS)return;for(let i=0;i<24;i++){const d=document.createElement('div');d.className='snow';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(5+Math.random()*5)+'s';d.style.animationDelay=Math.random()*4+'s';d.style.opacity=.4+Math.random()*.5;document.body.appendChild(d);setTimeout(()=>d.remove(),15000)}}
+function snow(){return;for(let i=0;i<24;i++){const d=document.createElement('div');d.className='snow';d.style.left=Math.random()*100+'vw';d.style.animationDuration=(5+Math.random()*5)+'s';d.style.animationDelay=Math.random()*4+'s';d.style.opacity=.4+Math.random()*.5;document.body.appendChild(d);setTimeout(()=>d.remove(),15000)}}
 function home(){setTimeout(snow,50);
  clearTimeout(timer);
- app.innerHTML=`${XMAS?'<div class="garl" aria-hidden="true">'+Array.from({length:14},(_,i)=>`<i style="background:${['#E63946','#FFD60A','#2DB84D','#1E6FD9'][i%4]};animation-delay:${i*.15}s"></i>`).join('')+'</div>':''}${top()}<h1>Les jeux ${DE}<span>${DISP[0]}</span>${DISP.slice(1)}</h1><p class="sub">${XMAS?`Joyeux Noël, ${DISP} ! `:''}${G.length} jeux pour apprendre en s'amusant</p><div class="zoo">${ANI_LIST.map((a,i)=>`<span style="animation-delay:${i*.25}s">${ani(a,64)}</span>`).join('')}</div>
+ app.innerHTML=`${false?'<div class="garl" aria-hidden="true">'+Array.from({length:14},(_,i)=>`<i style="background:${['#E63946','#FFD60A','#2DB84D','#1E6FD9'][i%4]};animation-delay:${i*.15}s"></i>`).join('')+'</div>':''}${top()}<h1>Les jeux ${DE}<span>${DISP[0]}</span>${DISP.slice(1)}</h1><p class="sub">${G.length} jeux pour apprendre en s'amusant</p><div class="zoo">${ANI_LIST.map((a,i)=>`<span style="animation-delay:${i*.25}s">${ani(a,64)}</span>`).join('')}</div>
  <div class="worlds">${WORLDS.map(w=>{const n=G.filter(g=>g.w===w.id).length,d=doneIn(w.id);return`<button class="wd" type="button" data-nav="w:${w.id}" style="background:${w.color}"><span class="ic">${ani(w.ani,70)}<em>${w.icon}</em></span><span><b>${w.name}</b><span class="bar"><i style="width:${d/n*100}%"></i></span><small>${d} / ${n} jeux réussis</small></span></button>`}).join('')}</div>
  <div style="text-align:center;margin-top:28px"><button class="pill" type="button" data-act="reset" style="font-size:15px;opacity:.75">Remettre à zéro (parents)</button> <button class="pill" type="button" data-act="name" style="font-size:15px;opacity:.75;margin-top:8px">Prénom (parents)</button></div>`;
 }
@@ -610,7 +610,7 @@ function finish(){
  prog[cur.id]=today();save();
  const list=G.filter(g=>g.w===cur.w),nx=list.find(g=>!prog[g.id])||list.find(g=>!resting(g.id));
  win.innerHTML=`<h2>Bravo&nbsp;!</h2><div class="winani">${ani(rnd(ANI_LIST),170)}</div><p class="sub" style="margin:0">Jeu réussi</p>${nx?`<button class="go" type="button" data-play="${nx.id}">Jeu suivant</button>`:''}<button class="pill go2" type="button" data-nav="w:${cur.w}">Tous les jeux</button>`;
- win.hidden=false;confetti();say(rnd([...(XMAS?[`Bravo ${DISP} ! Joyeux Noël !`]:[]),`Bravo ${DISP} !`,'Super, tu as gagné !','Génial, tu es une championne !']));
+ win.hidden=false;confetti();say(rnd([`Bravo ${DISP} !`,'Super, tu as gagné !','Génial, tu es une championne !']));
 }
 function confetti(){for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=PAL[i%PAL.length];d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
 const praise=()=>rnd(['Bravo !','Super !','Génial !','Bien joué !']);
@@ -649,5 +649,6 @@ home();
 }
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>
+<script src="themes.js"></script>
 </body>
 </html>
