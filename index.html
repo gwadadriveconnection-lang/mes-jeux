@@ -280,7 +280,7 @@ function pickVoice(){try{const sc=x=>(/premium/i.test(x.name+x.voiceURI)?4:0)+(/
  voice=voices.find(x=>x.voiceURI===saved)||voices[0]||null;const b=document.querySelector('[data-act="voice"]');if(b)b.textContent=vlabel()}catch(e){}}
 const vlabel=()=>'Voix : '+(voice?voice.name.replace(/\s*\(.*\)/,'').slice(0,14):'auto');
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t){if(!sound||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.95;u.pitch=1;speechSynthesis.speak(u)}catch(e){}}
+function say(t){return new Promise(res=>{if(!sound||!t){res();return}let done=false;const fin=()=>{if(!done){done=true;res()}};setTimeout(fin,1500+t.length*95);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.95;u.pitch=1;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}})}
 function beep(ok){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';const t=ac.currentTime;
  if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.1)}else o.frequency.setValueAtTime(220,t);
  g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
@@ -451,11 +451,12 @@ function makeRound(g,r){
   const nm=v=>kind==='c'?(COLORS.find(c=>c[1]===v)||['?'])[0]:kind==='s'?v:ANAME[v].replace(/^(le |la |l')/,'');
   const groups=[];for(let i=0;i<T.length;i+=P)groups.push([...Array(Math.min(P,T.length-i)).keys()].map(k=>i+k));
   const cell=i=>i<shown.length?`<span class="tk" data-i="${i}">${tok(kind,shown[i]).replace(/^<span class="tk">|<\/span>$/g,'')}</span>`:`<span class="q">?</span>`;
-  const song=groups.map(gr=>gr.map(i=>i<shown.length?nm(shown[i]):'et après ?').join(', ')).join('. ');
+  const song=groups.map(gr=>gr.map(i=>i<shown.length?nm(shown[i]):'').filter(Boolean).join(', ')).filter(Boolean).join('. ');
+  const who={c:'Il manque un rond. Quelle couleur ?',s:'Il manque une forme. Laquelle ?',a:'Il manque un animal. Lequel ?'}[kind];
   const intro=r===0&&g.lvl===0?'Les couleurs se répètent, comme une chanson. Écoute : ':'Écoute : ';
-  return{mode:'single',ask:'Qu\'est-ce qui vient après ?',say:'',
+  return{mode:'single',ask:{c:'Quelle couleur manque ?',s:'Quelle forme manque ?',a:'Quel animal manque ?'}[kind],say:'',
    body:`<div class="seq">${groups.map(gr=>`<span class="grp">${gr.map(cell).join('')}</span>`).join('')}</div><div style="text-align:center;margin:-6px 0 14px"><button class="pill go2" type="button" id="rep">Réécouter</button></div><div class="nums" style="grid-template-columns:repeat(${opts.length},1fr)">${opts.map(v=>`<button class="t" type="button" style="aspect-ratio:1" data-ok="${v===ans?1:0}" data-name="${nm(v)}">${tok(kind,v)}</button>`).join('')}</div>`,
-   mount(z){const play=(pre)=>{say(pre+song);const tks=[...z.querySelectorAll('.seq [data-i]'),z.querySelector('.seq .q')];tks.forEach((t,k)=>setTimeout(()=>{t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),550)},(pre.length>12?2600:900)+k*700))};
+   mount(z){const play=(pre)=>{const q=z.querySelector('.seq .q');say(pre+song).then(()=>{if(!q.isConnected)return;q.classList.add('hl');setTimeout(()=>q.classList.remove('hl'),900);say(who+' Touche la bonne réponse en bas !')});const tks=[...z.querySelectorAll('.seq [data-i]')];tks.forEach((t,k)=>setTimeout(()=>{t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),550)},(pre.length>12?2600:900)+k*700))};
     z.querySelector('#rep').onclick=()=>play('');window.__rep=()=>play('');play(intro)},
    right:`Bravo ! Après, c'est ${nm(ans)} !`,wrong:el=>{setTimeout(()=>window.__rep&&window.__rep(),2200);return`Non, ce n'est pas ${el.dataset.name}. Écoute encore la chanson.`}}}
  case 'ombre':{
@@ -578,9 +579,9 @@ function nextRound(){
  if(spec.mount)spec.mount($('#zone'),m=>{if(!busy)gain(m)});
  if(spec.mode==='flash')timer=setTimeout(()=>{const f=$('#flash i');if(f)f.style.visibility='hidden'},spec.ms);
 }
-function gain(msg){busy=true;stars++;beep(true);say(msg);react('hop');
+function gain(msg){busy=true;stars++;beep(true);const spoken=say(msg);react('hop');
  const s=document.querySelectorAll('.stars span');if(s[stars-1])s[stars-1].className='on';
- setTimeout(()=>{round++;stars>=RN(cur)?finish():nextRound()},1700)}
+ Promise.all([spoken,new Promise(r=>setTimeout(r,1700))]).then(()=>setTimeout(()=>{round++;stars>=RN(cur)?finish():nextRound()},300))}
 function finish(){
  prog[cur.id]=today();save();
  const list=G.filter(g=>g.w===cur.w),nx=list.find(g=>!prog[g.id])||list.find(g=>!resting(g.id));
