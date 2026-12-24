@@ -647,7 +647,7 @@ document.addEventListener('click',e=>{
 });
 home();
 }
-try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){}
 </script>
 <script src="themes.js"></script>
 </body>
